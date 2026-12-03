@@ -1,0 +1,4078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chip Bet Pro v2.0: Year 7 Math // 筹码大对赌</title>
+  <style>
+    /* =====================================================================
+     * 100% OFFLINE DESIGN SYSTEM — Zero External CDN / Font Dependencies
+     * ===================================================================== */
+    :root {
+      --bg-base: #070b16;
+      --bg-card: rgba(15, 23, 42, 0.86);
+      --bg-card-solid: #0f172a;
+      --bg-elevated: #141e36;
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --border-glow: rgba(56, 189, 248, 0.24);
+
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+
+      --cyan: #22d3ee;
+      --cyan-soft: rgba(34, 211, 238, 0.16);
+      --amber: #f59e0b;
+      --amber-light: #fcd34d;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --emerald: #10b981;
+      --emerald-light: #6ee7b7;
+      --emerald-soft: rgba(16, 185, 129, 0.16);
+      --rose: #f43f5e;
+      --rose-light: #fda4af;
+      --rose-soft: rgba(244, 63, 94, 0.16);
+      --indigo: #818cf8;
+      --indigo-soft: rgba(129, 140, 248, 0.16);
+      --fuchsia: #e879f9;
+      --fuchsia-soft: rgba(232, 121, 249, 0.16);
+
+      --font-sans: 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+      --font-display: 'Segoe UI', 'SF Pro Display', 'PingFang SC', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(34, 211, 238, 0.12), transparent 38%),
+        radial-gradient(circle at 88% 16%, rgba(245, 158, 11, 0.11), transparent 38%),
+        radial-gradient(circle at 50% 92%, rgba(168, 85, 247, 0.11), transparent 44%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      touch-action: manipulation;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+    }
+
+    .hidden { display: none !important; }
+    body.hide-cn .cn-hint { display: none !important; }
+
+    /* Typography & Textbook Math */
+    .font-mono { font-family: var(--font-mono); }
+    .font-display { font-family: var(--font-display); }
+
+    .math-expr {
+      font-family: var(--font-mono);
+      letter-spacing: -0.02em;
+    }
+    .math-expr sup {
+      font-size: 0.62em;
+      vertical-align: super;
+      line-height: 0;
+      margin-left: 1px;
+      color: #38bdf8;
+    }
+    .rad {
+      display: inline-flex;
+      align-items: baseline;
+      white-space: nowrap;
+      font-family: var(--font-mono);
+    }
+    .rad-index {
+      font-size: 0.54em;
+      transform: translate(3px, -0.56em);
+      color: var(--amber);
+      font-weight: 800;
+    }
+    .rad-sym {
+      font-size: 1.15em;
+      line-height: 1;
+      margin-right: -1px;
+      transform: translateY(1px);
+    }
+    .rad-val {
+      border-top: 2px solid currentColor;
+      padding: 0 5px 0 3px;
+      line-height: 1.16;
+      display: inline-block;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      font-size: 0.84em;
+      line-height: 1.1;
+    }
+    .frac-top {
+      border-bottom: 2px solid currentColor;
+      padding: 0 5px 2px;
+    }
+    .frac-bot {
+      padding: 2px 5px 0;
+    }
+
+    /* Surfaces & Effects */
+    .glass-panel {
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-glow);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
+    }
+    .neon-amber { box-shadow: 0 0 24px rgba(245, 158, 11, 0.25), inset 0 0 12px rgba(245, 158, 11, 0.08); }
+    .neon-cyan { box-shadow: 0 0 24px rgba(34, 211, 238, 0.28), inset 0 0 12px rgba(34, 211, 238, 0.08); }
+    .neon-fuchsia { box-shadow: 0 0 24px rgba(232, 121, 249, 0.28), inset 0 0 12px rgba(232, 121, 249, 0.08); }
+    .neon-emerald { box-shadow: 0 0 24px rgba(16, 185, 129, 0.30), inset 0 0 12px rgba(16, 185, 129, 0.08); }
+    .neon-rose { box-shadow: 0 0 24px rgba(244, 63, 94, 0.30), inset 0 0 12px rgba(244, 63, 94, 0.08); }
+
+    .btn-arcade {
+      transition: transform 0.12s ease, box-shadow 0.15s ease, border-color 0.15s ease, background-color 0.15s ease, opacity 0.15s ease;
+    }
+    .btn-arcade:hover:not(:disabled) {
+      filter: brightness(1.08);
+    }
+    .btn-arcade:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    /* Animations */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      18% { transform: translateX(-8px); }
+      36% { transform: translateX(8px); }
+      54% { transform: translateX(-5px); }
+      72% { transform: translateX(5px); }
+      90% { transform: translateX(-2px); }
+    }
+    .animate-shake { animation: shake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both; }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.95) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop { animation: popIn 0.24s ease-out forwards; }
+
+    @keyframes pulseRing {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.65); }
+      50% { box-shadow: 0 0 0 10px rgba(244, 63, 94, 0); }
+    }
+    .pulse-confirm { animation: pulseRing 1.1s infinite; }
+
+    @keyframes floatUp {
+      0% { opacity: 0; transform: translate(-50%, 12px) scale(0.85); }
+      18% { opacity: 1; transform: translate(-50%, -6px) scale(1.08); }
+      80% { opacity: 1; transform: translate(-50%, -44px) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -70px) scale(0.92); }
+    }
+    .float-delta {
+      position: fixed;
+      left: 50%;
+      top: 34%;
+      z-index: 120;
+      pointer-events: none;
+      font-family: var(--font-mono);
+      font-weight: 900;
+      font-size: 2rem;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.85);
+      animation: floatUp 1.3s ease-out forwards;
+    }
+
+    /* Confetti & Toast */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 110;
+    }
+
+    #toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translate(-50%, 18px);
+      z-index: 130;
+      padding: 11px 20px;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      color: #fde68a;
+      font-size: 0.875rem;
+      font-weight: 700;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      max-width: 92vw;
+      text-align: center;
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      border-bottom: 1px solid rgba(30, 41, 59, 0.88);
+      background: rgba(7, 11, 22, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 11px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #fcd34d, #f59e0b 52%, #f43f5e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-weight: 900;
+      font-size: 1.25rem;
+      color: #090d16;
+      border: 1px solid rgba(254, 243, 199, 0.7);
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.28);
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      line-height: 1.15;
+    }
+    .brand-badge {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(34, 211, 238, 0.16);
+      color: #67e8f9;
+      border: 1px solid rgba(34, 211, 238, 0.35);
+    }
+    .brand-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .brand-sub .cn-hint { color: rgba(252, 211, 77, 0.9); }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .hdr-btn {
+      padding: 7px 12px;
+      border-radius: 11px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(30, 41, 59, 0.75);
+      color: #e2e8f0;
+      position: relative;
+    }
+    .hdr-btn-indigo {
+      border-color: rgba(129, 140, 248, 0.45);
+      background: rgba(99, 102, 241, 0.16);
+      color: #c7d2fe;
+    }
+    .hdr-btn-cyan {
+      border-color: rgba(34, 211, 238, 0.45);
+      background: rgba(6, 182, 212, 0.16);
+      color: #a5f3fc;
+    }
+    .hdr-btn-amber {
+      border-color: rgba(245, 158, 11, 0.45);
+      background: rgba(245, 158, 11, 0.14);
+      color: #fde68a;
+    }
+    .hdr-btn-icon {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      justify-content: center;
+      font-size: 1rem;
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--cyan);
+    }
+    .status-dot.off { background: #475569; }
+    .badge-count {
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--rose);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Main Container */
+    .main-wrap {
+      flex: 1;
+      max-width: 1040px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 16px 16px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Active Banners (Revenge / Match Progress) */
+    .mode-banner {
+      border-radius: 16px;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .banner-revenge {
+      background: linear-gradient(90deg, rgba(244, 63, 94, 0.22), rgba(245, 158, 11, 0.16));
+      border: 1px solid rgba(244, 63, 94, 0.55);
+      color: #fecdd3;
+    }
+    .banner-match {
+      background: rgba(30, 41, 59, 0.78);
+      border: 1px solid rgba(129, 140, 248, 0.42);
+      color: #e0e7ff;
+    }
+    .mini-pill-btn {
+      padding: 5px 11px;
+      border-radius: 9px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(15, 23, 42, 0.65);
+      color: #fff;
+    }
+
+    /* Filter Bar */
+    .filter-panel {
+      border-radius: 18px;
+      padding: 12px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+    .filter-row-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 9px;
+      border-top: 1px solid rgba(30, 41, 59, 0.88);
+    }
+    .filter-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      font-weight: 800;
+      margin-right: 2px;
+    }
+    .pill {
+      padding: 6px 11px;
+      border-radius: 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      border: 1px solid rgba(51, 65, 85, 0.9);
+      background: rgba(15, 23, 42, 0.82);
+      color: var(--text-muted);
+    }
+    .pill:hover { color: #fff; border-color: rgba(100, 116, 139, 0.9); }
+    .pill.active-topic {
+      background: rgba(6, 182, 212, 0.22);
+      border-color: var(--cyan);
+      color: #cffafe;
+    }
+    .pill.active-diff {
+      background: rgba(245, 158, 11, 0.22);
+      border-color: var(--amber);
+      color: #fef3c7;
+    }
+    .pill-odds {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      opacity: 0.85;
+      margin-left: 3px;
+    }
+
+    /* Stats Bars */
+    .stats-solo {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 11px;
+    }
+    .stat-card {
+      border-radius: 18px;
+      padding: 13px 15px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .stat-card-chips { border-color: rgba(245, 158, 11, 0.42); }
+    .stat-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+    .icon-amber {
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fcd34d, #f97316);
+      color: #090d16;
+    }
+    .icon-rose { background: rgba(244, 63, 94, 0.16); border: 1px solid rgba(244, 63, 94, 0.35); }
+    .icon-emerald { background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.35); }
+    .icon-cyan { background: rgba(34, 211, 238, 0.16); border: 1px solid rgba(34, 211, 238, 0.35); }
+    .stat-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+    .stat-val {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 1.7rem;
+      line-height: 1.1;
+      margin-top: 2px;
+    }
+
+    /* 2P Cards */
+    .stats-2p {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .player-card {
+      border-radius: 18px;
+      padding: 14px 16px;
+      border: 2px solid rgba(30, 41, 59, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .player-card.inactive { opacity: 0.68; }
+    .player-card.inactive:hover { opacity: 0.95; }
+    .player-card.active-p1 { border-color: var(--cyan); }
+    .player-card.active-p2 { border-color: var(--fuchsia); }
+    .player-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .player-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+    }
+    .avatar-p1 { background: rgba(34, 211, 238, 0.18); border: 1px solid rgba(34, 211, 238, 0.5); color: #67e8f9; }
+    .avatar-p2 { background: rgba(232, 121, 249, 0.18); border: 1px solid rgba(232, 121, 249, 0.5); color: #f0abfc; }
+    .player-name-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .player-name { font-weight: 800; font-size: 0.96rem; color: #fff; }
+    .rename-btn {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      padding: 2px 5px;
+      border-radius: 6px;
+    }
+    .rename-btn:hover { background: rgba(148, 163, 184, 0.18); color: #fff; }
+    .turn-badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
+      font-weight: 900;
+      color: #090d16;
+    }
+    .turn-p1 { background: var(--cyan); }
+    .turn-p2 { background: var(--fuchsia); }
+    .player-meta { font-size: 0.74rem; color: var(--text-muted); margin-top: 3px; }
+    .player-chips-box { text-align: right; flex-shrink: 0; }
+    .player-chips-lbl { font-size: 0.65rem; font-weight: 800; color: rgba(252, 211, 77, 0.8); letter-spacing: 0.06em; }
+    .player-chips-num { font-family: var(--font-mono); font-weight: 900; font-size: 1.85rem; color: var(--amber-light); line-height: 1.05; }
+
+    /* Main Game Table */
+    .game-table {
+      border-radius: 26px;
+      padding: 24px 26px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .game-table.turn-border-p1 { border-color: rgba(34, 211, 238, 0.5); }
+    .game-table.turn-border-p2 { border-color: rgba(232, 121, 249, 0.5); }
+
+    /* Active Turn Strip (2P) */
+    .turn-strip {
+      margin: -24px -26px 18px;
+      padding: 8px 20px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      letter-spacing: 0.04em;
+    }
+    .turn-strip-p1 { background: linear-gradient(90deg, rgba(34, 211, 238, 0.22), rgba(34, 211, 238, 0.04)); color: #67e8f9; border-bottom: 1px solid rgba(34, 211, 238, 0.25); }
+    .turn-strip-p2 { background: linear-gradient(90deg, rgba(232, 121, 249, 0.22), rgba(232, 121, 249, 0.04)); color: #f0abfc; border-bottom: 1px solid rgba(232, 121, 249, 0.25); }
+
+    /* Zero Chips */
+    .zero-state {
+      padding: 36px 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .zero-btn {
+      padding: 14px 30px;
+      border-radius: 16px;
+      background: linear-gradient(90deg, #fbbf24, #f97316);
+      color: #090d16;
+      font-weight: 900;
+      font-size: 1.05rem;
+      box-shadow: 0 12px 28px rgba(245, 158, 11, 0.3);
+    }
+
+    /* Step 1: Bet Screen */
+    .section-stack { display: flex; flex-direction: column; gap: 18px; }
+    .top-tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .tag-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tag-amber { background: rgba(245, 158, 11, 0.16); border: 1px solid rgba(245, 158, 11, 0.45); color: var(--amber-light); }
+    .tag-cyan { background: rgba(34, 211, 238, 0.16); border: 1px solid rgba(34, 211, 238, 0.42); color: #67e8f9; }
+    .tag-rose { background: rgba(244, 63, 94, 0.2); border: 1px solid rgba(244, 63, 94, 0.48); color: #fecdd3; }
+    .tag-emerald { background: rgba(16, 185, 129, 0.18); border: 1px solid rgba(16, 185, 129, 0.45); color: var(--emerald-light); }
+    .tag-slate { background: rgba(30, 41, 59, 0.9); border: 1px solid rgba(71, 85, 105, 0.7); color: var(--amber-light); }
+
+    .preview-card {
+      background: rgba(10, 16, 30, 0.92);
+      border: 1px solid rgba(51, 65, 85, 0.85);
+      border-radius: 20px;
+      padding: 24px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .preview-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .preview-eyebrow {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-top: 4px;
+    }
+    .preview-cmd {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(1.55rem, 3.6vw, 2.25rem);
+      color: #fff;
+      line-height: 1.15;
+    }
+    .preview-cn {
+      margin: 0;
+      font-size: 0.95rem;
+      color: rgba(103, 232, 249, 0.92);
+    }
+    .odds-callout {
+      margin-top: 4px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+    .odds-1 { background: rgba(51, 65, 85, 0.65); color: #cbd5e1; border: 1px solid rgba(100, 116, 139, 0.5); }
+    .odds-15 { background: rgba(245, 158, 11, 0.18); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.45); }
+    .odds-2 { background: linear-gradient(90deg, rgba(244, 63, 94, 0.25), rgba(245, 158, 11, 0.25)); color: #fef08a; border: 1px solid rgba(251, 113, 133, 0.65); }
+
+    .bet-prompt {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .bet-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .bet-btn {
+      padding: 15px 10px;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.94);
+      border: 2px solid;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+    }
+    .bet-btn:hover:not(:disabled) { background: rgba(30, 41, 59, 0.95); }
+    .bet-btn:disabled { opacity: 0.3; }
+    .bet-amt { font-family: var(--font-mono); font-weight: 900; font-size: 1.25rem; }
+    .bet-win { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; opacity: 0.82; }
+    .bet-1 { border-color: rgba(34, 211, 238, 0.5); color: #67e8f9; }
+    .bet-2 { border-color: rgba(16, 185, 129, 0.5); color: #6ee7b7; }
+    .bet-3 { border-color: rgba(129, 140, 248, 0.55); color: #a5b4fc; }
+    .bet-5 { border-color: rgba(245, 158, 11, 0.6); color: #fcd34d; }
+    .bet-all {
+      border-color: #fb7185;
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.34), rgba(245, 158, 11, 0.3));
+      color: #ffe4e6;
+    }
+    .bet-all.armed {
+      background: linear-gradient(135deg, #e11d48, #f59e0b);
+      color: #fff;
+      border-color: #fde68a;
+    }
+
+    /* Timer Bar */
+    .timer-track {
+      height: 7px;
+      width: 100%;
+      border-radius: 999px;
+      background: rgba(30, 41, 59, 0.9);
+      overflow: hidden;
+    }
+    .timer-fill {
+      height: 100%;
+      width: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--emerald), var(--cyan));
+      transition: width 0.1s linear;
+    }
+    .timer-fill.warn { background: linear-gradient(90deg, var(--amber), var(--rose)); }
+
+    /* Step 2: Question Box */
+    .question-box {
+      background: rgba(10, 16, 30, 0.95);
+      border: 1px solid rgba(51, 65, 85, 0.88);
+      border-radius: 20px;
+      padding: 22px 20px;
+      text-align: center;
+      position: relative;
+    }
+    .q-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .q-cmd {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 800;
+    }
+    .q-tools { display: flex; align-items: center; gap: 6px; }
+    .q-tool-btn {
+      padding: 5px 10px;
+      border-radius: 9px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(30, 41, 59, 0.78);
+      color: #cbd5e1;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .q-tool-btn.hint-btn {
+      border-color: rgba(245, 158, 11, 0.45);
+      background: rgba(245, 158, 11, 0.14);
+      color: #fde68a;
+    }
+    .q-tool-btn.active {
+      border-color: var(--cyan);
+      background: rgba(34, 211, 238, 0.2);
+      color: #cffafe;
+    }
+
+    .q-text {
+      font-size: clamp(1.45rem, 3.8vw, 2.35rem);
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.32;
+      word-break: break-word;
+    }
+    .q-text.q-sentence {
+      font-family: var(--font-sans);
+      font-size: clamp(1.18rem, 2.7vw, 1.55rem);
+      font-weight: 700;
+      line-height: 1.45;
+    }
+    .q-trans {
+      font-size: 0.86rem;
+      color: rgba(103, 232, 249, 0.88);
+      margin-top: 10px;
+    }
+    .q-hint-box {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px dashed rgba(245, 158, 11, 0.5);
+      color: #fef3c7;
+      font-size: 0.85rem;
+      text-align: left;
+    }
+
+    /* Scratchpad */
+    .scratchpad-wrap {
+      border-radius: 18px;
+      background: #0a1020;
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .scratch-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .scratch-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .color-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+    }
+    .color-dot.selected { border-color: #fff; transform: scale(1.12); }
+    #scratch-canvas {
+      width: 100%;
+      height: 180px;
+      border-radius: 12px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.06) 1px, transparent 1px), #050914;
+      background-size: 18px 18px;
+      border: 1px solid rgba(51, 65, 85, 0.7);
+      touch-action: none;
+      cursor: crosshair;
+      display: block;
+    }
+
+    /* Options Grid */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .opt-btn {
+      padding: 17px 16px;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.94);
+      border: 2px solid rgba(51, 65, 85, 0.92);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      min-height: 68px;
+    }
+    .opt-btn:hover:not(:disabled) {
+      background: rgba(30, 41, 59, 0.95);
+      border-color: rgba(34, 211, 238, 0.75);
+    }
+    .opt-letter {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: rgba(30, 41, 59, 0.95);
+      border: 1px solid rgba(100, 116, 139, 0.6);
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .opt-content {
+      flex: 1;
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: clamp(1.12rem, 2.5vw, 1.48rem);
+      text-align: center;
+      padding-right: 18px;
+      word-break: break-word;
+    }
+    .opt-content.opt-long {
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 0.96rem;
+      line-height: 1.38;
+      text-align: left;
+      padding-right: 0;
+    }
+    .opt-btn.opt-correct {
+      border-color: var(--emerald);
+      background: rgba(16, 185, 129, 0.2);
+      color: #d1fae5;
+    }
+    .opt-btn.opt-correct .opt-letter { background: var(--emerald); color: #052e16; border-color: var(--emerald); }
+    .opt-btn.opt-wrong {
+      border-color: var(--rose);
+      background: rgba(244, 63, 94, 0.2);
+      color: #ffe4e6;
+    }
+    .opt-btn.opt-wrong .opt-letter { background: var(--rose); color: #fff; border-color: var(--rose); }
+    .opt-btn.opt-crossed {
+      opacity: 0.36;
+      text-decoration: line-through;
+    }
+
+    /* Steal Challenge Card (2P Mode) */
+    .steal-card {
+      border-radius: 18px;
+      padding: 18px;
+      border: 2px solid rgba(245, 158, 11, 0.7);
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(232, 121, 249, 0.14));
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-align: center;
+    }
+    .steal-title { font-family: var(--font-display); font-weight: 900; font-size: 1.15rem; color: #fde68a; }
+    .steal-sub { font-size: 0.86rem; color: #e2e8f0; }
+    .steal-actions { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; }
+    .btn-steal-go {
+      padding: 12px 16px;
+      border-radius: 13px;
+      background: linear-gradient(90deg, #f59e0b, #f43f5e);
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.95rem;
+    }
+    .btn-steal-skip {
+      padding: 12px 16px;
+      border-radius: 13px;
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      color: #cbd5e1;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    /* Feedback Card */
+    .feedback-card {
+      border-radius: 18px;
+      padding: 18px;
+      border: 1px solid;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .fb-win { border-color: rgba(16, 185, 129, 0.5); background: rgba(16, 185, 129, 0.11); }
+    .fb-lose { border-color: rgba(244, 63, 94, 0.5); background: rgba(244, 63, 94, 0.11); }
+    .fb-row { display: flex; align-items: flex-start; gap: 13px; }
+    .fb-icon { font-size: 1.9rem; line-height: 1; flex-shrink: 0; }
+    .fb-body { flex: 1; display: flex; flex-direction: column; gap: 5px; }
+    .fb-headline { font-family: var(--font-display); font-weight: 900; font-size: 1.12rem; }
+    .fb-en { font-size: 0.95rem; color: #f8fafc; line-height: 1.5; }
+    .fb-cn { font-size: 0.85rem; color: rgba(165, 243, 252, 0.92); line-height: 1.5; }
+    .next-btn {
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 15px;
+      background: linear-gradient(90deg, #22d3ee, #38bdf8, #34d399);
+      color: #071120;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 1.05rem;
+      box-shadow: 0 10px 26px rgba(34, 211, 238, 0.24);
+    }
+
+    /* Footer */
+    .engine-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 2px 6px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-dim);
+    }
+    .kbd-hint { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .kbd {
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid rgba(71, 85, 105, 0.7);
+      color: #94a3b8;
+      font-size: 0.68rem;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(3, 7, 18, 0.78);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 720px;
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: 24px;
+      background: #0d1527;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.7);
+      padding-bottom: 12px;
+    }
+    .modal-title { font-family: var(--font-display); font-weight: 900; font-size: 1.2rem; color: #fff; margin: 0; }
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(30, 41, 59, 0.85);
+      color: #cbd5e1;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Diagnostic Radar & Settings */
+    .diag-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+    }
+    .diag-kpi {
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(51, 65, 85, 0.8);
+      border-radius: 14px;
+      padding: 11px 13px;
+    }
+    .diag-kpi-lbl { font-size: 0.7rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; }
+    .diag-kpi-val { font-family: var(--font-mono); font-size: 1.35rem; font-weight: 900; margin-top: 2px; }
+
+    .radar-list { display: flex; flex-direction: column; gap: 9px; }
+    .radar-item {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(51, 65, 85, 0.7);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .radar-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.82rem; font-weight: 700; }
+    .radar-bar { height: 7px; border-radius: 999px; background: rgba(30, 41, 59, 0.95); overflow: hidden; }
+    .radar-fill { height: 100%; border-radius: 999px; }
+
+    .mistake-list { display: flex; flex-direction: column; gap: 8px; max-height: 260px; overflow-y: auto; }
+    .mistake-card {
+      background: rgba(244, 63, 94, 0.08);
+      border: 1px solid rgba(244, 63, 94, 0.28);
+      border-radius: 12px;
+      padding: 10px 13px;
+      font-size: 0.82rem;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .mistake-ans { display: flex; flex-wrap: wrap; gap: 12px; font-family: var(--font-mono); font-size: 0.78rem; }
+
+    .modal-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .action-btn {
+      flex: 1;
+      min-width: 170px;
+      padding: 12px 16px;
+      border-radius: 13px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      text-align: center;
+    }
+    .action-rose { background: linear-gradient(90deg, #e11d48, #f59e0b); color: #fff; }
+    .action-cyan { background: rgba(34, 211, 238, 0.2); border: 1px solid rgba(34, 211, 238, 0.55); color: #cffafe; }
+    .action-slate { background: rgba(30, 41, 59, 0.9); border: 1px solid rgba(71, 85, 105, 0.7); color: #e2e8f0; }
+
+    .setting-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: 13px;
+      background: rgba(15, 23, 42, 0.82);
+      border: 1px solid rgba(51, 65, 85, 0.75);
+    }
+    .setting-info { display: flex; flex-direction: column; gap: 2px; }
+    .setting-title { font-weight: 700; font-size: 0.88rem; color: #fff; }
+    .setting-desc { font-size: 0.75rem; color: var(--text-muted); }
+    .seg-group { display: inline-flex; gap: 5px; flex-wrap: wrap; }
+    .seg-btn {
+      padding: 6px 11px;
+      border-radius: 9px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      border: 1px solid rgba(71, 85, 105, 0.8);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text-muted);
+    }
+    .seg-btn.active {
+      background: rgba(34, 211, 238, 0.22);
+      border-color: var(--cyan);
+      color: #cffafe;
+    }
+
+    /* Podium Modal */
+    .podium-box { text-align: center; padding: 28px 22px; }
+    .podium-trophy { font-size: 3.8rem; line-height: 1; }
+    .podium-title { font-family: var(--font-display); font-size: 1.75rem; font-weight: 900; color: #fde68a; margin: 6px 0; }
+    .podium-scores {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 10px 0;
+    }
+    .podium-card {
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(71, 85, 105, 0.7);
+    }
+    .podium-card.winner {
+      border-color: var(--amber);
+      background: rgba(245, 158, 11, 0.14);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 768px) {
+      .stats-solo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stats-2p { grid-template-columns: 1fr; }
+      .bet-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .bet-all { grid-column: span 2; }
+      .options-grid { grid-template-columns: 1fr; }
+      .game-table { padding: 18px 15px; border-radius: 20px; }
+      .turn-strip { margin: -18px -15px 14px; padding: 8px 15px; }
+      .kbd-hint { display: none; }
+      .steal-actions { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+  <div id="toast"></div>
+
+  <!-- Top Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo">★</div>
+        <div>
+          <div class="brand-title">
+            <span>CHIP BET PRO</span>
+            <span class="brand-badge">Y7 MATH v2</span>
+          </div>
+          <div class="brand-sub">
+            Offline Procedural Arena <span class="cn-hint">• 筹码大对赌 离线诊断版</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="btn-players-toggle" onclick="togglePlayerMode()" class="btn-arcade hdr-btn hdr-btn-indigo" title="Switch 1P / 2P">
+          <span id="players-icon">👤</span>
+          <span id="players-label">Solo Mode</span>
+        </button>
+
+        <button id="btn-cn-toggle" onclick="toggleCN()" class="btn-arcade hdr-btn hdr-btn-cyan" title="Toggle Bilingual Translation">
+          <span id="cn-dot" class="status-dot"></span>
+          <span>中英对照</span>
+        </button>
+
+        <button id="btn-diag" onclick="openDiagModal()" class="btn-arcade hdr-btn hdr-btn-amber" title="Diagnostic & Mistakes">
+          <span>📊 诊断</span>
+          <span id="wrong-badge" class="badge-count hidden">0</span>
+        </button>
+
+        <button onclick="openSettingsModal()" class="btn-arcade hdr-btn" title="Teacher & Match Settings">
+          <span>⚙️ 赛制/老师</span>
+        </button>
+
+        <button id="btn-mute" onclick="toggleMute()" class="btn-arcade hdr-btn hdr-btn-icon" title="Toggle Sound">
+          🔊
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <!-- Revenge Mode Banner -->
+    <div id="revenge-banner" class="mode-banner banner-revenge hidden animate-pop">
+      <div>⚔️ <b>REVENGE MODE</b> <span class="cn-hint">错题复仇局 — 专攻刚才失分的易错题型！</span></div>
+      <button onclick="exitRevengeMode()" class="btn-arcade mini-pill-btn">退出复仇 Exit</button>
+    </div>
+
+    <!-- Match Format Banner -->
+    <div id="match-banner" class="mode-banner banner-match hidden">
+      <div id="match-progress-text">🏆 Match Mode: Round 1 / 10</div>
+      <div id="match-extra-text" class="font-mono" style="color:#a5b4fc;font-size:0.75rem;"></div>
+    </div>
+
+    <!-- Filter Bar -->
+    <section class="glass-panel filter-panel">
+      <div class="filter-row">
+        <span class="filter-label">Topic:</span>
+        <button onclick="setTopicFilter('all')" data-topic="all" class="topic-pill pill btn-arcade">All Topics</button>
+        <button onclick="setTopicFilter('square_root')" data-topic="square_root" class="topic-pill pill btn-arcade">Square &amp; Root</button>
+        <button onclick="setTopicFilter('powers')" data-topic="powers" class="topic-pill pill btn-arcade">Powers &amp; Indices</button>
+        <button onclick="setTopicFilter('expand')" data-topic="expand" class="topic-pill pill btn-arcade">Expand Brackets</button>
+        <button onclick="setTopicFilter('vocab')" data-topic="vocab" class="topic-pill pill btn-arcade">Math Vocab</button>
+      </div>
+
+      <div class="filter-row-bottom">
+        <div class="filter-row">
+          <span class="filter-label">Level:</span>
+          <button onclick="setDiffFilter('all')" data-diff="all" class="diff-pill pill btn-arcade">All Levels</button>
+          <button onclick="setDiffFilter(1)" data-diff="1" class="diff-pill pill btn-arcade">★ Chill <span class="pill-odds">1×</span></button>
+          <button onclick="setDiffFilter(2)" data-diff="2" class="diff-pill pill btn-arcade">★★ Standard <span class="pill-odds">1.5×</span></button>
+          <button onclick="setDiffFilter(3)" data-diff="3" class="diff-pill pill btn-arcade">★★★ Boss <span class="pill-odds">2×</span></button>
+        </div>
+
+        <div class="filter-row" style="gap:6px;">
+          <span id="blitz-indicator" class="tag-pill tag-cyan hidden" style="padding:4px 9px;font-size:0.68rem;">⚡ BLITZ 20s</span>
+          <span id="steal-indicator" class="tag-pill tag-rose hidden" style="padding:4px 9px;font-size:0.68rem;">🔥 STEAL ON</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Stats Bar (Solo Mode) -->
+    <section id="stats-solo" class="stats-solo">
+      <div class="glass-panel stat-card stat-card-chips neon-amber">
+        <div class="stat-icon icon-amber">🪙</div>
+        <div>
+          <div class="stat-label" style="color:rgba(252,211,77,0.85);">Chips <span class="cn-hint">筹码</span></div>
+          <div id="solo-chips" class="stat-val" style="color:#fcd34d;">20</div>
+        </div>
+      </div>
+
+      <div class="glass-panel stat-card">
+        <div class="stat-icon icon-rose">🔥</div>
+        <div>
+          <div class="stat-label">Streak <span class="cn-hint">连胜</span></div>
+          <div id="solo-streak" class="stat-val" style="color:#fff;">0</div>
+        </div>
+      </div>
+
+      <div class="glass-panel stat-card">
+        <div class="stat-icon icon-emerald">🎯</div>
+        <div>
+          <div class="stat-label">Accuracy <span class="cn-hint">正确率</span></div>
+          <div id="solo-acc" class="stat-val" style="color:#34d399;">100%</div>
+        </div>
+      </div>
+
+      <div class="glass-panel stat-card">
+        <div class="stat-icon icon-cyan">⚡</div>
+        <div>
+          <div class="stat-label">Cleared <span class="cn-hint">通关</span></div>
+          <div id="solo-cleared" class="stat-val" style="color:#67e8f9;">0</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Stats Bar (Twin 2P Mode) -->
+    <section id="stats-2p" class="stats-2p hidden">
+      <div id="p1-card" onclick="selectActivePlayer(0)" class="glass-panel player-card active-p1 neon-cyan">
+        <div class="player-left">
+          <div class="player-avatar avatar-p1">P1</div>
+          <div>
+            <div class="player-name-row">
+              <span id="p1-name" class="player-name">Player 1</span>
+              <button onclick="renamePlayer(0, event)" class="rename-btn" title="Rename Player 1">✏️</button>
+              <span id="p1-turn-badge" class="turn-badge turn-p1">YOUR TURN</span>
+            </div>
+            <div class="player-meta">
+              🔥 <span id="p1-streak" class="font-mono" style="color:#fcd34d;font-weight:700;">0</span> ·
+              🎯 <span id="p1-acc" class="font-mono" style="color:#6ee7b7;font-weight:700;">100%</span> ·
+              ⚡ <span id="p1-cleared" class="font-mono" style="color:#67e8f9;font-weight:700;">0</span>
+            </div>
+          </div>
+        </div>
+        <div class="player-chips-box">
+          <div class="player-chips-lbl">CHIPS</div>
+          <div id="p1-chips" class="player-chips-num">20</div>
+        </div>
+      </div>
+
+      <div id="p2-card" onclick="selectActivePlayer(1)" class="glass-panel player-card inactive">
+        <div class="player-left">
+          <div class="player-avatar avatar-p2">P2</div>
+          <div>
+            <div class="player-name-row">
+              <span id="p2-name" class="player-name">Player 2</span>
+              <button onclick="renamePlayer(1, event)" class="rename-btn" title="Rename Player 2">✏️</button>
+              <span id="p2-turn-badge" class="turn-badge turn-p2 hidden">YOUR TURN</span>
+            </div>
+            <div class="player-meta">
+              🔥 <span id="p2-streak" class="font-mono" style="color:#fcd34d;font-weight:700;">0</span> ·
+              🎯 <span id="p2-acc" class="font-mono" style="color:#6ee7b7;font-weight:700;">100%</span> ·
+              ⚡ <span id="p2-cleared" class="font-mono" style="color:#67e8f9;font-weight:700;">0</span>
+            </div>
+          </div>
+        </div>
+        <div class="player-chips-box">
+          <div class="player-chips-lbl">CHIPS</div>
+          <div id="p2-chips" class="player-chips-num">20</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Game Table -->
+    <section id="game-table" class="glass-panel game-table">
+      <!-- 2P Active Turn Strip -->
+      <div id="turn-strip" class="turn-strip turn-strip-p1 hidden">
+        <span id="turn-strip-label">🎯 NOW PLAYING: Player 1</span>
+        <span id="turn-strip-chips">🪙 20 CHIPS</span>
+      </div>
+
+      <!-- Zero Chips State -->
+      <div id="state-zero" class="zero-state hidden animate-pop">
+        <div style="font-size:3.5rem;">🪙</div>
+        <h2 class="font-display" style="margin:0;font-size:1.8rem;font-weight:900;">Out of Chips!</h2>
+        <p style="margin:0;color:#cbd5e1;font-size:0.9rem;max-width:420px;">
+          <span id="zero-player-text">Your stack hit zero.</span> Tap below to grab a +10 rescue stack (tracked in Teacher Report).
+          <span class="cn-hint" style="display:block;color:#67e8f9;margin-top:4px;">筹码归零啦！点击领取 +10 救援筹码继续挑战（会记入补码次数）。</span>
+        </p>
+        <button onclick="teacherRefill()" class="btn-arcade zero-btn">
+          🪙 +10 Rescue Chips <span class="cn-hint">补充筹码</span>
+        </button>
+      </div>
+
+      <!-- STEP 1: PLACE BET -->
+      <div id="state-bet" class="section-stack animate-pop">
+        <div class="top-tag-row">
+          <span class="tag-pill tag-amber">STEP 1 • PLACE YOUR BET</span>
+          <span id="streak-bonus-pill" class="tag-pill tag-rose hidden">🔥 3+ STREAK BONUS: +1 CHIP ON WIN!</span>
+        </div>
+
+        <div class="preview-card">
+          <div class="preview-tags">
+            <span id="preview-topic" class="tag-pill tag-cyan">EXPAND BRACKETS</span>
+            <span id="preview-diff" class="tag-pill tag-amber">★★ STANDARD</span>
+          </div>
+          <div class="preview-eyebrow">Command Word / Quest Type</div>
+          <h2 id="preview-cmd" class="preview-cmd">EXPAND &amp; SIMPLIFY</h2>
+          <p id="preview-cn" class="preview-cn cn-hint">双括号展开并合并同类项</p>
+          <div id="preview-odds" class="odds-callout odds-15">💰 PAYOUT ODDS: 1.5× ON WIN</div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div class="bet-prompt">
+            Choose your wager to flip the card <span class="cn-hint" style="color:#cbd5e1;">（押注后翻开题目 · 高星题高赔率）</span>
+          </div>
+          <div class="bet-grid">
+            <button onclick="lockBet(1)" id="bet-1" class="btn-arcade bet-btn bet-1">
+              <span class="bet-amt">1 🪙</span>
+              <span id="bet-win-1" class="bet-win">Win +1</span>
+            </button>
+            <button onclick="lockBet(2)" id="bet-2" class="btn-arcade bet-btn bet-2">
+              <span class="bet-amt">2 🪙</span>
+              <span id="bet-win-2" class="bet-win">Win +2</span>
+            </button>
+            <button onclick="lockBet(3)" id="bet-3" class="btn-arcade bet-btn bet-3">
+              <span class="bet-amt">3 🪙</span>
+              <span id="bet-win-3" class="bet-win">Win +3</span>
+            </button>
+            <button onclick="lockBet(5)" id="bet-5" class="btn-arcade bet-btn bet-5">
+              <span class="bet-amt">5 🪙</span>
+              <span id="bet-win-5" class="bet-win">Win +5</span>
+            </button>
+            <button onclick="handleAllInClick()" id="bet-all" class="btn-arcade bet-btn bet-all">
+              <span id="bet-all-label" class="bet-amt">ALL-IN 🔥</span>
+              <span id="bet-win-all" class="bet-win">Risk All</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2 & 3: QUESTION, OPTIONS, STEAL & FEEDBACK -->
+      <div id="state-play" class="section-stack hidden animate-pop">
+        <div class="top-tag-row">
+          <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+            <span id="play-topic" class="tag-pill tag-cyan">TOPIC</span>
+            <span id="play-diff" class="tag-pill tag-slate">★★</span>
+            <span id="play-odds-badge" class="tag-pill tag-emerald">1.5× ODDS</span>
+          </div>
+          <span id="locked-bet-badge" class="tag-pill tag-amber" style="font-size:0.8rem;">ON THE TABLE: 3 CHIPS</span>
+        </div>
+
+        <!-- Blitz Speed Bonus Timer -->
+        <div id="timer-wrap" class="hidden" style="display:flex;flex-direction:column;gap:4px;">
+          <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:0.72rem;color:#67e8f9;font-weight:700;">
+            <span>⚡ SPEED BONUS (+1 🪙)</span>
+            <span id="timer-sec">20.0s</span>
+          </div>
+          <div class="timer-track"><div id="timer-fill" class="timer-fill"></div></div>
+        </div>
+
+        <!-- Question Card -->
+        <div class="question-box">
+          <div class="q-toolbar">
+            <span id="play-cmd" class="q-cmd">EVALUATE</span>
+            <div class="q-tools">
+              <button id="btn-hint" onclick="useHint()" class="btn-arcade q-tool-btn hint-btn">
+                💡 Hint <span class="cn-hint">锦囊</span>
+              </button>
+              <button id="btn-scratch" onclick="toggleScratchpad()" class="btn-arcade q-tool-btn">
+                ✏️ <span class="cn-hint">草稿板</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="play-question" class="q-text math-expr"></div>
+          <div id="play-cn-trans" class="q-trans cn-hint"></div>
+          <div id="play-hint-box" class="q-hint-box hidden animate-pop"></div>
+        </div>
+
+        <!-- Collapsible Canvas Scratchpad -->
+        <div id="scratchpad-wrap" class="scratchpad-wrap hidden animate-pop">
+          <div class="scratch-bar">
+            <span>✏️ <b>Scratchpad</b> <span class="cn-hint">手写演算草稿纸（支持鼠标 / 触控 / Apple Pencil）</span></span>
+            <div class="scratch-controls">
+              <button onclick="setPenColor('#22d3ee', this)" class="color-dot selected" style="background:#22d3ee;" title="Cyan"></button>
+              <button onclick="setPenColor('#fbbf24', this)" class="color-dot" style="background:#fbbf24;" title="Amber"></button>
+              <button onclick="setPenColor('#f8fafc', this)" class="color-dot" style="background:#f8fafc;" title="White"></button>
+              <button onclick="clearScratchpad()" class="btn-arcade q-tool-btn">🗑️ Clear</button>
+            </div>
+          </div>
+          <canvas id="scratch-canvas"></canvas>
+        </div>
+
+        <!-- 4 Options -->
+        <div id="options-grid" class="options-grid"></div>
+
+        <!-- 2P Steal Challenge Panel -->
+        <div id="steal-card" class="steal-card hidden animate-pop">
+          <div id="steal-title" class="steal-title">🔥 STEAL CHANCE! 反杀抢答！</div>
+          <div id="steal-sub" class="steal-sub"></div>
+          <div class="steal-actions">
+            <button onclick="acceptSteal()" class="btn-arcade btn-steal-go">⚡ 接受抢答 STEAL!</button>
+            <button onclick="skipSteal()" class="btn-arcade btn-steal-skip">跳过看解析 Skip</button>
+          </div>
+        </div>
+
+        <!-- Instant Feedback Card -->
+        <div id="feedback-card" class="feedback-card hidden animate-pop">
+          <div class="fb-row">
+            <div id="fb-icon" class="fb-icon">🎉</div>
+            <div class="fb-body">
+              <div id="fb-headline" class="fb-headline"></div>
+              <div id="fb-explain-en" class="fb-en math-expr"></div>
+              <div id="fb-explain-cn" class="fb-cn cn-hint"></div>
+            </div>
+          </div>
+          <button onclick="nextRound()" class="btn-arcade next-btn">
+            Next Round → <span class="cn-hint">下一局</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Engine Footer -->
+    <footer class="engine-footer">
+      <div>Unique Questions Played: <span id="unique-count" style="color:#22d3ee;font-weight:800;">0</span> · 13 Sub-Types (All 3 Levels)</div>
+      <div class="kbd-hint">
+        <span><span class="kbd">1</span><span class="kbd">2</span><span class="kbd">3</span><span class="kbd">5</span>/<span class="kbd">A</span> Bet</span>
+        <span><span class="kbd">A-D</span> Answer</span>
+        <span><span class="kbd">H</span> Hint</span>
+        <span><span class="kbd">S</span> Pad</span>
+        <span><span class="kbd">Enter</span> Next</span>
+      </div>
+    </footer>
+  </main>
+
+  <!-- MODAL 1: Diagnostic & Weak-Spot Report -->
+  <div id="modal-diag" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('modal-diag')">
+    <div class="modal-box animate-pop">
+      <div class="modal-head">
+        <h3 class="modal-title">📊 Learning Diagnostic &amp; Mistake Book <span class="cn-hint" style="color:#67e8f9;font-size:0.9rem;">诊断报告与错题本</span></h3>
+        <button onclick="closeModal('modal-diag')" class="btn-arcade modal-close">✕</button>
+      </div>
+
+      <div id="diag-summary" class="diag-summary-grid"></div>
+
+      <div>
+        <div style="font-size:0.78rem;font-weight:800;color:#94a3b8;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px;">
+          Weak-Spot Radar by Sub-Type <span class="cn-hint">各题型掌握度雷达</span>
+        </div>
+        <div id="diag-radar" class="radar-list"></div>
+      </div>
+
+      <div>
+        <div style="font-size:0.78rem;font-weight:800;color:#fda4af;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px;">
+          Recent Mistakes <span class="cn-hint">最近错题回看</span>
+        </div>
+        <div id="diag-mistakes" class="mistake-list"></div>
+      </div>
+
+      <div class="modal-actions">
+        <button id="btn-start-revenge" onclick="startRevengeMode()" class="btn-arcade action-btn action-rose">
+          ⚔️ Start Revenge Mode <span class="cn-hint">错题复仇专练</span>
+        </button>
+        <button onclick="copySummaryReport()" class="btn-arcade action-btn action-cyan">
+          📋 Copy Class Report <span class="cn-hint">复制课堂战报</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Teacher & Match Settings -->
+  <div id="modal-settings" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('modal-settings')">
+    <div class="modal-box animate-pop" style="max-width:560px;">
+      <div class="modal-head">
+        <h3 class="modal-title">⚙️ Match Rules &amp; Teacher Panel <span class="cn-hint" style="color:#67e8f9;font-size:0.9rem;">赛制与老师控制台</span></h3>
+        <button onclick="closeModal('modal-settings')" class="btn-arcade modal-close">✕</button>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-info">
+          <div class="setting-title">🏆 Match Format <span class="cn-hint">比赛赛制</span></div>
+          <div class="setting-desc">Set an end goal for classroom rounds (especially fun in 2P!).</div>
+        </div>
+        <div class="seg-group">
+          <button onclick="setMatchFormat('free')" data-fmt="free" class="fmt-btn seg-btn">∞ Free</button>
+          <button onclick="setMatchFormat('rounds10')" data-fmt="rounds10" class="fmt-btn seg-btn">10 Rounds</button>
+          <button onclick="setMatchFormat('target50')" data-fmt="target50" class="fmt-btn seg-btn">First to 50 🪙</button>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-info">
+          <div class="setting-title">⚡ Speed Bonus Timer <span class="cn-hint">限时速算奖励</span></div>
+          <div class="setting-desc">Answer within timer to earn +1 bonus chip (no penalty if expired).</div>
+        </div>
+        <div class="seg-group">
+          <button onclick="setBlitzTimer(0)" data-blitz="0" class="blitz-btn seg-btn">Off</button>
+          <button onclick="setBlitzTimer(15)" data-blitz="15" class="blitz-btn seg-btn">15s</button>
+          <button onclick="setBlitzTimer(25)" data-blitz="25" class="blitz-btn seg-btn">25s</button>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-info">
+          <div class="setting-title">🔥 2P Steal / 反杀抢答</div>
+          <div class="setting-desc">When one player misses in 2P mode, opponent can steal the pot.</div>
+        </div>
+        <div class="seg-group">
+          <button onclick="setStealEnabled(true)" data-steal="1" class="steal-btn seg-btn">ON</button>
+          <button onclick="setStealEnabled(false)" data-steal="0" class="steal-btn seg-btn">OFF</button>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-info">
+          <div class="setting-title">🪙 Teacher Chip Refill <span class="cn-hint">老师手动补筹码</span></div>
+          <div class="setting-desc">Add +10 chips to active player (logged in diagnostic report).</div>
+        </div>
+        <button onclick="teacherRefill(); closeModal('modal-settings');" class="btn-arcade hdr-btn hdr-btn-amber">+10 Chips</button>
+      </div>
+
+      <div class="setting-row" style="border-color:rgba(244,63,94,0.35);">
+        <div class="setting-info">
+          <div class="setting-title" style="color:#fda4af;">🔄 Reset Session <span class="cn-hint">重置本局数据</span></div>
+          <div class="setting-desc">Reset chips to 20, clear streaks, mistakes, and history (keeps names).</div>
+        </div>
+        <button onclick="resetSession()" class="btn-arcade hdr-btn" style="border-color:rgba(244,63,94,0.5);color:#fda4af;">Reset All</button>
+      </div>
+    </div>
+  </div>
+
+      <!-- MODAL 3: Match Victory Podium -->
+  <div id="modal-podium" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('modal-podium')">
+    <div class="modal-box podium-box animate-pop" style="max-width:540px;position:relative;">
+      <button onclick="closeModal('modal-podium')" class="btn-arcade modal-close" style="position:absolute;top:16px;right:16px;">✕</button>
+      <div class="podium-trophy">🏆</div>
+      <div id="podium-title" class="podium-title">CHAMPION!</div>
+      <div id="podium-sub" style="color:#cbd5e1;font-size:0.9rem;"></div>
+      <div id="podium-scores" class="podium-scores"></div>
+      <div class="modal-actions" style="margin-top:8px;">
+        <button onclick="closeModal('modal-podium'); openDiagModal();" class="btn-arcade action-btn action-cyan">📊 View Report</button>
+        <button onclick="restartMatch()" class="btn-arcade action-btn action-rose">🔁 Play Again</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+     * 1. WEB AUDIO API SYNTHESIZER
+     * ===================================================================== */
+    const SoundFX = {
+      ctx: null,
+      muted: false,
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+      },
+      tone(freq, type = 'sine', duration = 0.12, gainVal = 0.14, delay = 0) {
+        if (this.muted) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime + delay;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(gainVal, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + duration);
+        } catch (e) {}
+      },
+      tap() { this.tone(540, 'triangle', 0.045, 0.07); },
+      bet() {
+        this.tone(980, 'sine', 0.05, 0.1, 0);
+        this.tone(1480, 'sine', 0.08, 0.11, 0.05);
+      },
+      win() {
+        this.tone(523.25, 'triangle', 0.12, 0.15, 0);
+        this.tone(659.25, 'triangle', 0.14, 0.15, 0.08);
+        this.tone(783.99, 'sine', 0.22, 0.17, 0.16);
+      },
+      streakWin() {
+        [523.25, 659.25, 783.99, 1046.5].forEach((n, i) => this.tone(n, 'triangle', 0.18, 0.16, i * 0.07));
+      },
+      steal() {
+        [440, 587.33, 880].forEach((n, i) => this.tone(n, 'square', 0.1, 0.09, i * 0.06));
+      },
+      lose() {
+        this.tone(220, 'sawtooth', 0.14, 0.12, 0);
+        this.tone(165, 'sawtooth', 0.22, 0.12, 0.1);
+      },
+      refill() {
+        this.tone(440, 'sine', 0.08, 0.11, 0);
+        this.tone(660, 'sine', 0.12, 0.13, 0.07);
+      },
+      fanfare() {
+        [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((n, i) => this.tone(n, 'triangle', 0.24, 0.16, i * 0.09));
+      }
+    };
+
+    /* =====================================================================
+     * 2. CONFETTI, TOAST, FLOATING DELTA & MATH HELPERS
+     * ===================================================================== */
+    const confettiCanvas = document.getElementById('confetti-canvas');
+    const cCtx = confettiCanvas.getContext('2d');
+    let confettiParticles = [];
+    let confettiRunning = false;
+
+    function resizeConfetti() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeConfetti);
+    resizeConfetti();
+
+    function launchConfetti(count = 75) {
+      const colors = ['#22d3ee', '#10b981', '#f59e0b', '#f43f5e', '#e879f9', '#ffffff'];
+      for (let i = 0; i < count; i++) {
+        confettiParticles.push({
+          x: Math.random() * confettiCanvas.width,
+          y: -15 - Math.random() * 110,
+          vx: (Math.random() - 0.5) * 6.8,
+          vy: 3 + Math.random() * 5.2,
+          size: 6 + Math.random() * 6,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 12
+        });
+      }
+      if (!confettiRunning) {
+        confettiRunning = true;
+        requestAnimationFrame(animateConfetti);
+      }
+    }
+
+    function animateConfetti() {
+      cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      confettiParticles = confettiParticles.filter(p => p.y < confettiCanvas.height + 30);
+      for (const p of confettiParticles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.09;
+        p.rot += p.vRot;
+        cCtx.save();
+        cCtx.translate(p.x, p.y);
+        cCtx.rotate((p.rot * Math.PI) / 180);
+        cCtx.fillStyle = p.color;
+        cCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+        cCtx.restore();
+      }
+      if (confettiParticles.length > 0) requestAnimationFrame(animateConfetti);
+      else confettiRunning = false;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    function spawnFloatingDelta(text, color = '#6ee7b7') {
+      const div = document.createElement('div');
+      div.className = 'float-delta';
+      div.style.color = color;
+      div.textContent = text;
+      document.body.appendChild(div);
+      setTimeout(() => div.remove(), 1350);
+    }
+
+    function animateChipNumber(el, target) {
+      const start = parseInt(el.textContent, 10);
+      if (isNaN(start) || start === target) {
+        el.textContent = target;
+        return;
+      }
+      const steps = 14;
+      let step = 0;
+      const timer = setInterval(() => {
+        step++;
+        const val = Math.round(start + ((target - start) * step) / steps);
+        el.textContent = val;
+        if (step >= steps) {
+          el.textContent = target;
+          clearInterval(timer);
+        }
+      }, 18);
+    }
+
+    const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+    const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+    const isPerfectSquare = (num) => num >= 0 && Number.isInteger(Math.sqrt(num));
+
+    // Math HTML formatters
+    const sqrtH = (val) => `<span class="rad"><span class="rad-sym">√</span><span class="rad-val">${val}</span></span>`;
+    const cbrtH = (val) => `<span class="rad"><span class="rad-index">3</span><span class="rad-sym">√</span><span class="rad-val">${val}</span></span>`;
+    const fracH = (top, bot) => `<span class="frac"><span class="frac-top">${top}</span><span class="frac-bot">${bot}</span></span>`;
+
+    const fmtTerm = (coef, v = 'x') => {
+      if (coef === 0) return '';
+      if (coef === 1) return v;
+      if (coef === -1) return `-${v}`;
+      return `${coef}${v}`;
+    };
+    const fmtQuadTerm = (coef, v = 'x') => {
+      if (coef === 0) return '';
+      if (coef === 1) return `${v}<sup>2</sup>`;
+      if (coef === -1) return `-${v}<sup>2</sup>`;
+      return `${coef}${v}<sup>2</sup>`;
+    };
+    const fmtLinear = (coef, constant, v = 'x') => {
+      const t1 = fmtTerm(coef, v);
+      if (constant === 0) return t1 || '0';
+      if (!t1) return `${constant}`;
+      return constant > 0 ? `${t1} + ${constant}` : `${t1} - ${Math.abs(constant)}`;
+    };
+    const fmtQuad = (a, b, c = 0, v = 'x') => {
+      const parts = [];
+      if (a !== 0) parts.push(fmtQuadTerm(a, v));
+      if (b !== 0) {
+        const absB = Math.abs(b) === 1 ? v : `${Math.abs(b)}${v}`;
+        if (parts.length === 0) parts.push(fmtTerm(b, v));
+        else parts.push(b > 0 ? `+ ${absB}` : `- ${absB}`);
+      }
+      if (c !== 0) {
+        if (parts.length === 0) parts.push(`${c}`);
+        else parts.push(c > 0 ? `+ ${c}` : `- ${Math.abs(c)}`);
+      }
+      return parts.length ? parts.join(' ') : '0';
+    };
+
+    function buildUniqueOptions(correct, candidates, fallbackFn) {
+      const set = new Set([String(correct)]);
+      for (const c of candidates) {
+        if (set.size >= 4) break;
+        const s = String(c);
+        if (s && !set.has(s)) set.add(s);
+      }
+      let guard = 0;
+      while (set.size < 4 && guard < 40) {
+        guard++;
+        const fb = String(fallbackFn(guard));
+        if (fb && !set.has(fb)) set.add(fb);
+      }
+      return shuffle(Array.from(set));
+    }
+
+    function stripHtml(html) {
+      const tmp = document.createElement('div');
+      tmp.innerHTML = html;
+      return (tmp.textContent || tmp.innerText || '').trim();
+    }
+
+    /* =====================================================================
+     * 3. CURATED VOCAB BANK (24 MYP7 TERMS, DIFF 1 & 2) + TRANSLATION (DIFF 3)
+     *    Note: transCn = pure translation (no spoiler); hintEn/Cn = optional lifeline!
+     * ===================================================================== */
+    const VOCAB_BANK = [
+      {
+        key: 'v_base', diff: 1, cmd: 'MATH VOCAB',
+        q: 'In the power <b>7<sup>4</sup></b>, what is the <b>Base</b>?',
+        transCn: '翻译：在幂 7⁴ 中，哪一个是 Base（底数）？',
+        hintEn: 'The base is the big bottom number being multiplied.',
+        hintCn: 'Base 在下面，是被反复相乘的那个数。',
+        correct: '7', opts: ['7', '4', '28', '2401'],
+        expEn: 'In a<sup>b</sup>, the bottom number (7) is the <b>Base</b> and the small top number (4) is the Index.',
+        expCn: '底数（Base）是下面被连乘的数 7，上面的 4 是指数（Index）。'
+      },
+      {
+        key: 'v_index', diff: 1, cmd: 'MATH VOCAB',
+        q: 'In the expression <b>9<sup>5</sup></b>, what is the <b>Index (Exponent)</b>?',
+        transCn: '翻译：在 9⁵ 中，哪一个是 Index / Exponent（指数）？',
+        hintEn: 'The index sits at the top right corner.',
+        hintCn: '指数是写在右上角的小数字。',
+        correct: '5', opts: ['5', '9', '45', '14'],
+        expEn: 'The <b>Index</b> (or Exponent/Power) is 5 — it counts how many times the base is multiplied.',
+        expCn: '指数（Index/Exponent）是右上角的 5，表示底数连乘的次数。'
+      },
+      {
+        key: 'v_expand', diff: 1, cmd: 'COMMAND WORD',
+        q: 'What does the command word <b>EXPAND</b> ask you to do?',
+        transCn: '翻译：题目指令词 EXPAND 要求你做什么？',
+        hintEn: 'Think about opening brackets like 3(x + 2).',
+        hintCn: '联想 3(x + 2) → 3x + 6 这个变形过程。',
+        correct: 'Remove brackets by multiplying',
+        opts: ['Remove brackets by multiplying', 'Find the square root', 'Put terms into brackets', 'Round to 2 decimal places'],
+        expEn: '<b>Expand</b> means multiply out the brackets: e.g., 3(x + 2) → 3x + 6.',
+        expCn: 'Expand（展开）指把括号外的项乘进括号里来去掉括号。'
+      },
+      {
+        key: 'v_factorise', diff: 2, cmd: 'COMMAND WORD',
+        q: 'What does the command word <b>FACTORISE</b> mean?',
+        transCn: '翻译：题目指令词 FACTORISE 是什么意思？',
+        hintEn: 'It is the exact opposite of EXPAND.',
+        hintCn: '它是 EXPAND（去括号展开）的逆运算。',
+        correct: 'Put an expression back into brackets using a common factor',
+        opts: ['Put an expression back into brackets using a common factor', 'Remove brackets by multiplying out', 'Solve for the exact decimal value of x', 'Add all coefficients together'],
+        expEn: '<b>Factorise</b> is the reverse of expand: e.g., 6x + 12 → 6(x + 2).',
+        expCn: 'Factorise（因式分解）是提取公因数、重新写回括号形式。'
+      },
+      {
+        key: 'v_evaluate', diff: 1, cmd: 'COMMAND WORD',
+        q: 'What does the command word <b>EVALUATE</b> mean in maths?',
+        transCn: '翻译：题目指令词 EVALUATE 是什么意思？',
+        hintEn: 'Look for the word "value" hidden inside e-VALU-ate.',
+        hintCn: '词根里藏着 value（数值）。',
+        correct: 'Calculate the exact numerical value',
+        opts: ['Calculate the exact numerical value', 'Write an algebraic formula', 'Draw a straight line graph', 'Estimate to the nearest 10'],
+        expEn: '<b>Evaluate</b> means work out the single numerical answer (e.g., Evaluate 2<sup>3</sup> → 8).',
+        expCn: 'Evaluate（求值）要求算出具体的数值结果。'
+      },
+      {
+        key: 'v_simplify', diff: 1, cmd: 'COMMAND WORD',
+        q: 'What does <b>SIMPLIFY</b> mean for 3x + 5x - 2?',
+        transCn: '翻译：对 3x + 5x - 2 执行 SIMPLIFY 是什么意思？',
+        hintEn: 'Make the expression shorter and neater without changing its value.',
+        hintCn: '把能合并的项合在一起，让式子变简洁。',
+        correct: 'Collect like terms to make it shorter',
+        opts: ['Collect like terms to make it shorter', 'Replace x with the number 10', 'Multiply every term by 2', 'Add brackets around every number'],
+        expEn: '<b>Simplify</b> means combine like terms (3x + 5x = 8x) so the expression is as neat as possible.',
+        expCn: 'Simplify（化简）是合并同类项，让代数式最简洁。'
+      },
+      {
+        key: 'v_substitute', diff: 2, cmd: 'COMMAND WORD',
+        q: 'What does <b>SUBSTITUTE</b> x = 4 into 3x + 1 mean?',
+        transCn: '翻译：将 x = 4 SUBSTITUTE 进 3x + 1 是什么意思？',
+        hintEn: 'Think of a football substitute replacing a player on the pitch.',
+        hintCn: '就像球赛里的“替补上场”，把字母换成数字。',
+        correct: 'Replace the variable x with the number 4',
+        opts: ['Replace the variable x with the number 4', 'Delete the letter x completely', 'Set the whole expression equal to 4', 'Divide every term by 4'],
+        expEn: '<b>Substitute</b> means replace a variable with a given value: 3(4) + 1 = 13.',
+        expCn: 'Substitute（代入）指用给定数值替换字母再计算。'
+      },
+      {
+        key: 'v_coefficient', diff: 2, cmd: 'MATH VOCAB',
+        q: 'In the expression <b>6x - 5</b>, what is the <b>Coefficient</b> of x?',
+        transCn: '翻译：在 6x - 5 中，x 的 Coefficient（系数）是多少？',
+        hintEn: 'It is the number standing directly in front of x.',
+        hintCn: '系数是直接乘在字母 x 前面的数字。',
+        correct: '6', opts: ['6', '-5', 'x', '1'],
+        expEn: 'The <b>Coefficient</b> is the number multiplying the variable: here 6 multiplies x.',
+        expCn: '系数（Coefficient）是乘在字母前面的数字，这里是 6。'
+      },
+      {
+        key: 'v_constant', diff: 2, cmd: 'MATH VOCAB',
+        q: 'In the expression <b>4y + 9</b>, which part is the <b>Constant</b> term?',
+        transCn: '翻译：在 4y + 9 中，哪一部分是 Constant（常数项）？',
+        hintEn: 'Constant means "never changes" — it has no variable attached.',
+        hintCn: 'Constant 是“恒定不变的”，不带任何字母。',
+        correct: '9', opts: ['9', '4', 'y', '4y'],
+        expEn: 'A <b>Constant</b> is a standalone number with no variable attached (9).',
+        expCn: '常数项（Constant）是不带字母的纯数字项，这里是 9。'
+      },
+      {
+        key: 'v_perfect_sq', diff: 1, cmd: 'MATH VOCAB',
+        q: 'What is a <b>Perfect Square</b> (Square Number)?',
+        transCn: '翻译：什么是 Perfect Square（完全平方数）？',
+        hintEn: 'Think of the area of a square with whole-number sides.',
+        hintCn: '联想边长为整数的正方形面积：1, 4, 9, 16...',
+        correct: 'An integer multiplied by itself',
+        opts: ['An integer multiplied by itself', 'Any even number divisible by 2', 'Any number multiplied by 2', 'A number ending in 4 or 9'],
+        expEn: 'A <b>Perfect Square</b> is formed by squaring a whole number (1, 4, 9, 16, 25...).',
+        expCn: '完全平方数是一个整数乘以它自己得到的数，如 4, 9, 16, 25。'
+      },
+      {
+        key: 'v_sqrt_def', diff: 1, cmd: 'MATH VOCAB',
+        q: 'The <b>Square Root</b> of a number n is a value that...',
+        transCn: '翻译：数 n 的 Square Root（平方根）是指一个……的数',
+        hintEn: 'It is the reverse operation of squaring.',
+        hintCn: '它是“平方”的逆运算（不是除以 2）。',
+        correct: 'Multiplies by itself to give n',
+        opts: ['Multiplies by itself to give n', 'Is exactly half of n', 'Is double the value of n', 'Adds to itself to give n'],
+        expEn: `The square root ${sqrtH('n')} is the inverse of squaring: ${sqrtH('49')} = 7 because 7 × 7 = 49.`,
+        expCn: '平方根是平方的逆运算：找哪个数自己乘自己等于 n。'
+      },
+      {
+        key: 'v_cbrt_def', diff: 2, cmd: 'MATH VOCAB',
+        q: 'What does the symbol <b>' + cbrtH('27') + '</b> represent?',
+        transCn: '翻译：符号 ∛27 代表什么意思？',
+        hintEn: 'Look at the small 3 on the radical sign.',
+        hintCn: '注意根号左上角的小 3，代表连乘三次。',
+        correct: 'The cube root of 27 (which is 3)',
+        opts: ['The cube root of 27 (which is 3)', '27 divided by 3 (which is 9)', '3 times the square root of 27', '27 to the power of 3'],
+        expEn: `${cbrtH('27')} is the <b>Cube Root</b>: 3 × 3 × 3 = 27, so ${cbrtH('27')} = 3.`,
+        expCn: '∛27 是 27 的立方根（Cube Root），因为 3×3×3 = 27，所以等于 3。'
+      },
+      {
+        key: 'v_term', diff: 2, cmd: 'MATH VOCAB',
+        q: 'How many <b>Terms</b> are in <b>3x<sup>2</sup> - 5x + 8</b>?',
+        transCn: '翻译：代数式 3x² - 5x + 8 中有多少个 Terms（项）？',
+        hintEn: 'Count the pieces separated by + or − signs.',
+        hintCn: '数一数被加号或减号隔开的独立部分。',
+        correct: '3', opts: ['3', '2', '4', '5'],
+        expEn: 'Terms are separated by + or − signs: <b>3x<sup>2</sup></b>, <b>-5x</b>, and <b>+8</b> (3 terms).',
+        expCn: '项（Terms）由加号或减号隔开，这里共有 3 项。'
+      },
+      {
+        key: 'v_expression', diff: 2, cmd: 'MATH VOCAB',
+        q: 'Which of these is an <b>Expression</b> (NOT an Equation)?',
+        transCn: '翻译：下面哪一个是 Expression（代数式），而不是 Equation（方程）？',
+        hintEn: 'One of these four is missing an "=" sign.',
+        hintCn: '找一找哪一个没有等号（=）。',
+        correct: '5x + 3', opts: ['5x + 3', '5x + 3 = 18', '2a = 10', 'x - 4 = 0'],
+        expEn: 'An <b>Expression</b> has NO equals sign (=). An Equation always has an = sign.',
+        expCn: '代数式（Expression）没有等号，带等号的是方程（Equation）。'
+      },
+      {
+        key: 'v_product', diff: 1, cmd: 'MATH VOCAB',
+        q: 'In English maths, the <b>Product</b> of 6 and x means:',
+        transCn: '翻译：英文数学中的 Product（积）代表什么？',
+        hintEn: 'Sum = add, Difference = subtract, Product = ...?',
+        hintCn: 'Sum 是和，Difference 是差，Product 是……？',
+        correct: '6x (multiplication)', opts: ['6x (multiplication)', '6 + x (addition)', '6 - x (subtraction)', '6 ÷ x (division)'],
+        expEn: '<b>Product</b> always means multiply: the product of 6 and x is 6 × x = 6x.',
+        expCn: 'Product 表示“乘积”，所以 6 和 x 的积是 6x。'
+      },
+      {
+        key: 'v_quotient', diff: 2, cmd: 'MATH VOCAB',
+        q: 'What operation does the word <b>Quotient</b> refer to?',
+        transCn: '翻译：数学词汇 Quotient（商）指的是哪种运算？',
+        hintEn: 'The quotient of 20 and 4 is 5.',
+        hintCn: '例如 20 和 4 的 Quotient 是 5。',
+        correct: 'Division (÷)', opts: ['Division (÷)', 'Multiplication (×)', 'Addition (+)', 'Squaring (x²)'],
+        expEn: '<b>Quotient</b> is the result of division: e.g., 20 ÷ 4 = 5.',
+        expCn: 'Quotient 表示“商”，即除法得到的结果。'
+      },
+      {
+        key: 'v_like_terms', diff: 2, cmd: 'MATH VOCAB',
+        q: 'Which pair are <b>Like Terms</b> that can be combined?',
+        transCn: '翻译：哪一组是 Like Terms（同类项）？',
+        hintEn: 'Check BOTH the letter AND its power!',
+        hintCn: '不仅要字母一样，指数也必须完全一样。',
+        correct: '4x and -7x', opts: ['4x and -7x', '4x and 4x<sup>2</sup>', '3x and 3y', '5x and 5'],
+        expEn: '<b>Like Terms</b> must have the exact same variable AND the exact same power.',
+        expCn: '同类项必须字母相同且指数也完全相同，如 4x 和 -7x。'
+      },
+      {
+        key: 'v_variable', diff: 1, cmd: 'MATH VOCAB',
+        q: 'In <b>8m - 3</b>, the letter <b>m</b> is called a:',
+        transCn: '翻译：在 8m - 3 中，字母 m 叫做什么？',
+        hintEn: 'Its value can "vary" (change).',
+        hintCn: '词根 vary 表示“可以变化”。',
+        correct: 'Variable', opts: ['Variable', 'Constant', 'Index', 'Bracket'],
+        expEn: 'A <b>Variable</b> is a letter representing an unknown or changing number.',
+        expCn: 'Variable 是“变量 / 未知数”，用字母表示。'
+      },
+      {
+        key: 'v_bidmas', diff: 1, cmd: 'MATH VOCAB',
+        q: 'In <b>BIDMAS</b> (Order of Operations), what does <b>I</b> stand for?',
+        transCn: '翻译：在运算顺序法则 BIDMAS 中，字母 I 代表什么？',
+        hintEn: 'B = Brackets, I = powers & roots...',
+        hintCn: '优先级排在括号后面、乘除前面的是幂和开方。',
+        correct: 'Indices (Powers & Roots)', opts: ['Indices (Powers & Roots)', 'Integers', 'Inverse', 'Inequalities'],
+        expEn: 'B = Brackets, <b>I = Indices</b> (powers/roots), DM = Division/Multiplication, AS = Addition/Subtraction.',
+        expCn: 'BIDMAS 中 I 代表 Indices（指数与开方），优先级仅次于括号。'
+      },
+      {
+        key: 'v_factor', diff: 2, cmd: 'MATH VOCAB',
+        q: 'Which number is a <b>Factor</b> of 24?',
+        transCn: '翻译：哪一个数是 24 的 Factor（因数）？',
+        hintEn: 'Factors are smaller or equal and divide 24 evenly.',
+        hintCn: '因数能整除 24 且没有余数（别和倍数 Multiple 搞混）。',
+        correct: '8', opts: ['8', '48', '7', '16'],
+        expEn: 'A <b>Factor</b> divides into 24 exactly with no remainder: 24 ÷ 8 = 3. (48 is a Multiple.)',
+        expCn: '因数（Factor）能整除 24，24 ÷ 8 = 3；注意 48 是倍数（Multiple）。'
+      },
+      {
+        key: 'v_difference', diff: 1, cmd: 'MATH VOCAB',
+        q: 'What is the <b>Difference</b> between 5<sup>2</sup> and 3<sup>2</sup>?',
+        transCn: '翻译：5² 和 3² 的 Difference（差）是多少？',
+        hintEn: 'Evaluate both squares first, then subtract.',
+        hintCn: '先分别算出两个平方，再相减。',
+        correct: '16', opts: ['16', '34', '4', '2'],
+        expEn: '<b>Difference</b> means subtract: 5<sup>2</sup> - 3<sup>2</sup> = 25 - 9 = 16.',
+        expCn: 'Difference 表示“差（相减）”：25 - 9 = 16。'
+      },
+      {
+        key: 'v_integer', diff: 1, cmd: 'MATH VOCAB',
+        q: 'Which of these numbers is an <b>Integer</b>?',
+        transCn: '翻译：下面哪一个数是 Integer（整数）？',
+        hintEn: 'Integers include positive, negative, and zero — no fractions or decimals.',
+        hintCn: '整数包含正整数、负整数和 0，不能带小数或分数。',
+        correct: '-7', opts: ['-7', '3.5', '1/4', '√2'],
+        expEn: 'An <b>Integer</b> is any whole number (positive, negative, or zero): ..., -2, -1, 0, 1, 2, ...',
+        expCn: 'Integer（整数）包含正整数、负整数和 0，所以 -7 是整数。'
+      },
+      {
+        key: 'v_prime', diff: 2, cmd: 'MATH VOCAB',
+        q: 'Which of these is a <b>Prime Number</b>?',
+        transCn: '翻译：下面哪一个是 Prime Number（质数/素数）？',
+        hintEn: 'A prime has EXACTLY two factors: 1 and itself. (Careful with 1 and 9!)',
+        hintCn: '质数必须“恰好有两个因数：1 和它本身”（注意 1 不是质数）。',
+        correct: '17', opts: ['17', '1', '9', '21'],
+        expEn: '<b>17</b> has only two factors (1 and 17). Note: 1 is NOT prime, 9 = 3×3, 21 = 3×7.',
+        expCn: '17 只有 1 和 17 两个因数；1 既不是质数也不是合数，9 和 21 都是合数。'
+      },
+      {
+        key: 'v_reciprocal', diff: 2, cmd: 'MATH VOCAB',
+        q: 'What is the <b>Reciprocal</b> of 5?',
+        transCn: '翻译：5 的 Reciprocal（倒数）是多少？',
+        hintEn: 'A number multiplied by its reciprocal always equals 1.',
+        hintCn: '一个数乘以它的倒数等于 1。',
+        correct: '1/5', opts: ['1/5', '-5', '25', '0.5'],
+        expEn: 'The <b>Reciprocal</b> flips the fraction (5/1 → 1/5) because 5 × (1/5) = 1.',
+        expCn: '倒数（Reciprocal）是把分子分母倒过来，5 的倒数是 1/5（不是相反数 -5）。'
+      }
+    ];
+
+    /* =====================================================================
+     * 4. QUESTION ENGINE — 13 SUB-TYPES COVERING ALL 4 TOPICS × ALL 3 LEVELS
+     * ===================================================================== */
+    const SUBTYPES = [
+      { id: 'perfect_squares', topic: 'square_root', topicLabel: 'Square & Root',    diffs: [1, 2],    label: 'Perfect Squares 平方数' },
+      { id: 'roots',           topic: 'square_root', topicLabel: 'Square & Root',    diffs: [1, 2],    label: 'Square & Cube Roots 开方' },
+      { id: 'root_estimate',   topic: 'square_root', topicLabel: 'Square & Root',    diffs: [2, 3],    label: 'Root Bounds & Laws 根号估算与法则' },
+      { id: 'root_traps',      topic: 'square_root', topicLabel: 'Square & Root',    diffs: [3],       label: 'Root Operation Traps 根号加减陷阱' },
+
+      { id: 'powers_eval',     topic: 'powers',      topicLabel: 'Powers & Indices', diffs: [1, 2],    label: 'Evaluate Powers 幂的求值与零次方' },
+      { id: 'negative_base',   topic: 'powers',      topicLabel: 'Powers & Indices', diffs: [2, 3],    label: 'Negative Base Traps 负号与括号平方' },
+      { id: 'index_laws',      topic: 'powers',      topicLabel: 'Powers & Indices', diffs: [1, 2, 3], label: 'Index Laws 指数乘除与幂的乘方' },
+
+      { id: 'expand_pos',      topic: 'expand',      topicLabel: 'Expand Brackets',  diffs: [1, 2],    label: 'Positive Expand 正数去括号' },
+      { id: 'expand_neg',      topic: 'expand',      topicLabel: 'Expand Brackets',  diffs: [2, 3],    label: 'Negative Expand 负号去括号陷阱' },
+      { id: 'expand_var',      topic: 'expand',      topicLabel: 'Expand Brackets',  diffs: [2, 3],    label: 'Variable Expand 字母乘括号' },
+      { id: 'expand_two',      topic: 'expand',      topicLabel: 'Expand Brackets',  diffs: [3],       label: 'Double Brackets 双括号展开化简' },
+
+      { id: 'vocab_basic',     topic: 'vocab',       topicLabel: 'Math Vocab',       diffs: [1, 2],    label: 'Math Vocab & Commands 英文术语' },
+      { id: 'vocab_translate', topic: 'vocab',       topicLabel: 'Math Vocab',       diffs: [3],       label: 'Word-to-Algebra 英文文字转代数式' }
+    ];
+
+    const SUBTYPE_MAP = Object.fromEntries(SUBTYPES.map(s => [s.id, s]));
+
+    function generateBySubType(subId, targetDiff = null) {
+      const vars = ['x', 'y', 'a', 'm', 'n'];
+
+      // 1. Perfect Squares (Diff 1 or 2)
+      if (subId === 'perfect_squares') {
+        const wantHard = targetDiff === 2 || (targetDiff === null && Math.random() < 0.45);
+        if (Math.random() < 0.62) {
+          const n = wantHard ? randInt(13, 20) : randInt(4, 12);
+          const ans = n * n;
+          const opts = buildUniqueOptions(
+            ans,
+            [n * 2, ans + 10, ans - 10, (n + 1) * (n + 1), ans + 2],
+            (k) => ans + k * 3
+          );
+          return {
+            key: `sq_${n}`, subId, topic: 'square_root', topicLabel: 'Square & Root',
+            diff: n > 12 ? 2 : 1, cmd: 'EVALUATE SQUARE',
+            previewCn: '完全平方数速算',
+            q: `Evaluate ${n}<sup>2</sup>`,
+            transCn: `翻译：求 ${n}² 的值`,
+            hintEn: `Squaring means multiplying ${n} by itself (${n} × ${n}), not × 2.`,
+            hintCn: `平方是指 ${n} × ${n}，千万别算成 ${n} × 2！`,
+            correct: String(ans), opts,
+            expEn: `${n}<sup>2</sup> = ${n} × ${n} = ${ans} (not ${n} × 2 = ${n * 2}).`,
+            expCn: `${n} 的平方是 ${n} × ${n} = ${ans}，注意不要算成 ${n} × 2。`
+          };
+        } else {
+          const n = wantHard ? randInt(13, 19) : randInt(6, 12);
+          const sq = n * n;
+          const rawDecoys = [sq - 2, sq + 3, sq + 5, sq - 5, sq + 8, sq - 7].filter(x => x > 1 && !isPerfectSquare(x));
+          const opts = buildUniqueOptions(sq, rawDecoys, (k) => {
+            let v = sq + k * 2 + 1;
+            while (isPerfectSquare(v)) v++;
+            return v;
+          });
+          return {
+            key: `which_sq_${n}`, subId, topic: 'square_root', topicLabel: 'Square & Root',
+            diff: n > 12 ? 2 : 1, cmd: 'IDENTIFY SQUARE NUMBER',
+            previewCn: '识别真正的完全平方数',
+            q: 'Which of these is a <b>Perfect Square</b>?',
+            transCn: '翻译：下面哪一个是完全平方数？',
+            hintEn: 'Check the last digit! Perfect squares can NEVER end in 2, 3, 7, or 8.',
+            hintCn: '小技巧：完全平方数的个位永远不可能是 2、3、7、8！',
+            correct: String(sq), opts,
+            expEn: `${sq} is a perfect square because ${n} × ${n} = ${sq}.`,
+            expCn: `${sq} = ${n}²，所以它是完全平方数。`
+          };
+        }
+      }
+
+      // 2. Square & Cube Roots (Diff 1 or 2)
+      if (subId === 'roots') {
+        const useCube = targetDiff === 2 ? Math.random() < 0.55 : (targetDiff === 1 ? false : Math.random() < 0.3);
+        if (!useCube) {
+          const r = targetDiff === 2 ? randInt(13, 20) : (targetDiff === 1 ? randInt(4, 12) : randInt(4, 20));
+          const n = r * r;
+          const opts = buildUniqueOptions(r, [Math.round(n / 2), r + 1, r - 1, r + 2], (k) => r + k + 2);
+          return {
+            key: `sqrt_${n}`, subId, topic: 'square_root', topicLabel: 'Square & Root',
+            diff: r > 12 ? 2 : 1, cmd: 'SQUARE ROOT',
+            previewCn: '平方根速算',
+            q: `Evaluate ${sqrtH(n)}`,
+            transCn: `翻译：计算 ${n} 的平方根`,
+            hintEn: `Ask: what whole number times itself equals ${n}?`,
+            hintCn: `想一想：哪个数自己乘自己等于 ${n}？（不是除以 2）`,
+            correct: String(r), opts,
+            expEn: `${sqrtH(n)} = ${r} because ${r} × ${r} = ${n}.`,
+            expCn: `因为 ${r} × ${r} = ${n}，所以 ${n} 的平方根是 ${r}。`
+          };
+        } else {
+          const cubes = [
+            { r: 2, n: 8 }, { r: 3, n: 27 }, { r: 4, n: 64 },
+            { r: 5, n: 125 }, { r: 6, n: 216 }, { r: 10, n: 1000 }
+          ];
+          const c = pick(cubes);
+          const opts = buildUniqueOptions(c.r, [Math.round(c.n / 3), c.r * c.r, c.r + 2, c.r * 2], (k) => c.r + k + 3);
+          return {
+            key: `cbrt_${c.n}`, subId, topic: 'square_root', topicLabel: 'Square & Root',
+            diff: 2, cmd: 'CUBE ROOT',
+            previewCn: '立方根速算',
+            q: `Evaluate ${cbrtH(c.n)}`,
+            transCn: `翻译：计算 ${c.n} 的立方根`,
+            hintEn: `Find the number that multiplies by itself 3 times to make ${c.n}.`,
+            hintCn: `找哪个数连乘 3 次等于 ${c.n}（不是除以 3）。`,
+            correct: String(c.r), opts,
+            expEn: `${cbrtH(c.n)} = ${c.r} because ${c.r} × ${c.r} × ${c.r} = ${c.n}.`,
+            expCn: `因为 ${c.r} × ${c.r} × ${c.r} = ${c.n}，所以立方根是 ${c.r}。`
+          };
+        }
+      }
+
+      // 3. NEW: Root Bounds & Product Root Laws (Diff 2 or 3)
+      if (subId === 'root_estimate') {
+        const wantBoss = targetDiff === 3 || (targetDiff === null && Math.random() < 0.45);
+        if (!wantBoss) {
+          // Estimate between which two consecutive integers √N lies
+          const low = randInt(4, 12);
+          const n = randInt(low * low + 1, (low + 1) * (low + 1) - 1);
+          const ans = `${low} and ${low + 1}`;
+          const opts = buildUniqueOptions(ans, [
+            `${low - 1} and ${low}`,
+            `${low + 1} and ${low + 2}`,
+            `${Math.floor(n / 2)} and ${Math.floor(n / 2) + 1}`
+          ], (k) => `${low + k + 1} and ${low + k + 2}`);
+          return {
+            key: `rest_${n}`, subId, topic: 'square_root', topicLabel: 'Square & Root',
+            diff: 2, cmd: 'ESTIMATE SQUARE ROOT',
+            previewCn: '估算平方根落在哪两个整数之间',
+            q: `Between which two consecutive integers does ${sqrtH(n)} lie?`,
+            transCn: `翻译：√${n} 介于哪两个相邻整数之间？`,
+            hintEn: `Find the two perfect squares just below and just above ${n}.`,
+            hintCn: `找紧挨着 ${n} 上下的两个完全平方数！`,
+            correct: ans, opts,
+            expEn: `Since ${low * low} < ${n} < ${(low + 1) * (low + 1)}, ${sqrtH(n)} lies between <b>${low} and ${low + 1}</b>.`,
+            expCn: `因为 ${low}² = ${low * low} < ${n} < ${(low + 1) * (low + 1)} = ${low + 1}²，所以它介于 ${low} 和 ${low + 1} 之间。`
+          };
+        } else {
+          // Boss: √(a² × b²) vs √(a² + b²) awareness, or √(a²) + (√b)²
+          const a = randInt(2, 7);
+          const b = randInt(3, 8);
+          if (Math.random() < 0.55) {
+            const inside = `${a * a} × ${b * b}`;
+            const ans = a * b;
+            const opts = buildUniqueOptions(ans, [a + b, a * a * b * b, Math.round((a * a + b * b) / 2)], (k) => ans + k + 2);
+            return {
+              key: `rmul_${a}_${b}`, subId, topic: 'square_root', topicLabel: 'Square & Root',
+              diff: 3, cmd: 'ROOT MULTIPLICATION LAW',
+              previewCn: '根号乘法法则（乘法可以拆开！）',
+              q: `Evaluate ${sqrtH(inside)}`,
+              transCn: `翻译：求 √(${inside}) 的值`,
+              hintEn: `Unlike addition, multiplication inside a root CAN be split: √(A × B) = √A × √B.`,
+              hintCn: `乘法与加法不同！根号里的乘法可以拆开：√(A×B) = √A × √B。`,
+              correct: String(ans), opts,
+              expEn: `Multiplication inside a root splits cleanly: ${sqrtH(a * a)} × ${sqrtH(b * b)} = ${a} × ${b} = ${ans}.`,
+              expCn: `根号内相乘可以拆开：√${a * a} × √${b * b} = ${a} × ${b} = ${ans}。`
+            };
+          } else {
+            const ans = a + b;
+            const opts = buildUniqueOptions(ans, [a * a + b, a + b * b, a * b], (k) => ans + k + 3);
+            return {
+              key: `rcombo_${a}_${b}`, subId, topic: 'square_root', topicLabel: 'Square & Root',
+              diff: 3, cmd: 'ROOT & SQUARE COMBO',
+              previewCn: '根号与平方互逆综合题',
+              q: `Evaluate ${sqrtH(`${a}<sup>2</sup>`)} + (${sqrtH(b)})<sup>2</sup>`,
+              transCn: `翻译：求 √(${a}²) + (√${b})² 的值`,
+              hintEn: `Square and square root cancel each other out for positive numbers!`,
+              hintCn: '对正数来说，平方与开平方互为逆运算，会直接抵消！',
+              correct: String(ans), opts,
+              expEn: `${sqrtH(`${a}<sup>2</sup>`)} = ${a} and (${sqrtH(b)})<sup>2</sup> = ${b}, so ${a} + ${b} = ${ans}.`,
+              expCn: `√(${a}²) = ${a}，(√${b})² = ${b}，相加得 ${ans}。`
+            };
+          }
+        }
+      }
+
+      // 4. Root Operation Traps (Diff 3)
+      if (subId === 'root_traps') {
+        const triples = [
+          { a: 3, b: 4, c: 5 }, { a: 6, b: 8, c: 10 },
+          { a: 5, b: 12, c: 13 }, { a: 8, b: 15, c: 17 },
+          { a: 9, b: 12, c: 15 }, { a: 7, b: 24, c: 25 }
+        ];
+        const t = pick(triples);
+        const isAdd = Math.random() < 0.55;
+        if (isAdd) {
+          const inside = `${t.a * t.a} + ${t.b * t.b}`;
+          const trap = t.a + t.b;
+          const opts = buildUniqueOptions(t.c, [trap, t.c * t.c, Math.round((t.c * t.c) / 2)], (k) => t.c + k + 2);
+          return {
+            key: `rtrap_add_${t.a}_${t.b}`, subId, topic: 'square_root', topicLabel: 'Square & Root',
+            diff: 3, cmd: 'ROOT ADDITION TRAP',
+            previewCn: '根号内加法陷阱',
+            q: `Evaluate ${sqrtH(inside)}`,
+            transCn: `翻译：求 √(${inside}) 的值`,
+            hintEn: `Never split addition inside a root! Work out ${inside} first.`,
+            hintCn: `根号里面的加法绝对不能拆开！必须先算出 ${inside} 再开方。`,
+            correct: String(t.c), opts,
+            expEn: `Simplify inside first: ${sqrtH(inside)} = ${sqrtH(t.c * t.c)} = ${t.c} (NOT ${t.a} + ${t.b} = ${trap}).`,
+            expCn: `根号里是加法不能拆开！先算 ${inside} = ${t.c * t.c}，再开方得 ${t.c}。`
+          };
+        } else {
+          const inside = `${t.c * t.c} - ${t.b * t.b}`;
+          const trap = t.c - t.b;
+          const opts = buildUniqueOptions(t.a, [trap, t.a * t.a, t.c + t.b], (k) => t.a + k + 2);
+          return {
+            key: `rtrap_sub_${t.c}_${t.b}`, subId, topic: 'square_root', topicLabel: 'Square & Root',
+            diff: 3, cmd: 'ROOT SUBTRACTION TRAP',
+            previewCn: '根号内减法陷阱',
+            q: `Evaluate ${sqrtH(inside)}`,
+            transCn: `翻译：求 √(${inside}) 的值`,
+            hintEn: `Subtract inside the radical sign FIRST, then take the square root.`,
+            hintCn: `先算根号里面的减法，不要拆成两个根号相减！`,
+            correct: String(t.a), opts,
+            expEn: `Simplify inside first: ${sqrtH(inside)} = ${sqrtH(t.a * t.a)} = ${t.a} (NOT ${t.c} - ${t.b} = ${trap}).`,
+            expCn: `先算里面：${inside} = ${t.a * t.a}，再开根号得 ${t.a}。`
+          };
+        }
+      }
+
+      // 5. Powers & Evaluation (Diff 1 or 2, balanced zero-index frequency & clean distractors)
+      if (subId === 'powers_eval') {
+        const easyPool = [
+          { b: 2, e: 3, ans: 8 }, { b: 2, e: 4, ans: 16 }, { b: 2, e: 5, ans: 32 },
+          { b: 3, e: 3, ans: 27 }, { b: 4, e: 3, ans: 64 }, { b: 5, e: 3, ans: 125 },
+          { b: 10, e: 2, ans: 100 }, { b: 10, e: 3, ans: 1000 }, { b: 1, e: 9, ans: 1 },
+          { b: 1, e: 100, ans: 1 }, { b: 0, e: 5, ans: 0 }
+        ];
+        const stdPool = [
+          { b: 2, e: 6, ans: 64 }, { b: 2, e: 7, ans: 128 }, { b: 2, e: 8, ans: 256 },
+          { b: 3, e: 4, ans: 81 }, { b: 3, e: 5, ans: 243 }, { b: 4, e: 4, ans: 256 },
+          { b: 5, e: 4, ans: 625 }, { b: 6, e: 3, ans: 216 }, { b: 7, e: 3, ans: 343 },
+          { b: 8, e: 3, ans: 512 }, { b: 10, e: 4, ans: 10000 }, { b: 10, e: 5, ans: 100000 },
+          { b: 7, e: 0, ans: 1 }, { b: 15, e: 0, ans: 1 }, { b: 99, e: 0, ans: 1 }
+        ];
+        const chosenDiff = targetDiff || (Math.random() < 0.5 ? 1 : 2);
+        const p = chosenDiff === 1 ? pick(easyPool) : pick(stdPool);
+        let cands;
+        if (p.e === 0) {
+          cands = [0, p.b, -1, 10];
+        } else if (p.b === 0) {
+          cands = [1, p.e, -1];
+        } else if (p.b === 1) {
+          cands = [p.e, 0, p.e + 1];
+        } else if (p.b === 10) {
+          cands = [p.b * p.e, p.ans / 10, p.ans * 10, p.ans + 100];
+        } else {
+          const swapped = Math.pow(p.e, p.b);
+          cands = [p.b * p.e, Math.round(p.ans / p.b), p.ans * 2];
+          if (swapped <= p.ans * 6) cands.push(swapped);
+        }
+        const opts = buildUniqueOptions(p.ans, cands, (k) => p.ans + k * 4);
+        return {
+          key: `pow_${p.b}_${p.e}`, subId, topic: 'powers', topicLabel: 'Powers & Indices',
+          diff: chosenDiff, cmd: p.e === 0 ? 'ZERO INDEX LAW' : 'EVALUATE POWER',
+          previewCn: p.e === 0 ? '零指数法则' : '幂的求值（连乘）',
+          q: `Evaluate ${p.b}<sup>${p.e}</sup>`,
+          transCn: `翻译：求 ${p.b} 的 ${p.e} 次方`,
+          hintEn: p.e === 0 ? 'Zero Index Law: any non-zero base to the power 0 is always the same number!' : `Multiply ${p.b} by itself ${p.e} times (not ${p.b} × ${p.e}).`,
+          hintCn: p.e === 0 ? '零指数法则：任何非零数的 0 次方结果是固定的！' : `是 ${p.e} 个 ${p.b} 连乘，不是 ${p.b} × ${p.e}。`,
+          correct: String(p.ans), opts,
+          expEn: p.e === 0
+            ? `Zero Index Law: any non-zero number to the power 0 equals <b>1</b>.`
+            : `${p.b}<sup>${p.e}</sup> = ${p.b} multiplied ${p.e} times = <b>${p.ans}</b>.`,
+          expCn: p.e === 0
+            ? `零指数法则：任何非零数的 0 次方都等于 1（不是 0！）。`
+            : `${p.b} 的 ${p.e} 次方代表 ${p.e} 个 ${p.b} 连乘，等于 ${p.ans}。`
+        };
+      }
+
+      // 6. Negative Base Traps (Diff 2 or 3)
+      if (subId === 'negative_base') {
+        const wantBoss = targetDiff === 3 || (targetDiff === null && Math.random() < 0.38);
+        if (!wantBoss) {
+          const a = randInt(2, 12);
+          if (Math.random() < 0.5) {
+            const ans = a * a;
+            const opts = buildUniqueOptions(ans, [-ans, a * 2, -a * 2], (k) => ans + k);
+            return {
+              key: `neg_paren_${a}`, subId, topic: 'powers', topicLabel: 'Powers & Indices',
+              diff: 2, cmd: 'NEGATIVE POWER TRAP',
+              previewCn: '带括号的负数平方',
+              q: `Evaluate (-${a})<sup>2</sup>`,
+              transCn: `翻译：求 (-${a})² 的值`,
+              hintEn: 'The bracket includes the minus sign: (-a) × (-a).',
+              hintCn: '括号把负号一起包进去了，两个负数相乘得什么号？',
+              correct: String(ans), opts,
+              expEn: `(-${a})<sup>2</sup> = (-${a}) × (-${a}) = +${ans}.`,
+              expCn: `有括号时负号一起平方：(-${a}) × (-${a}) = ${ans}。`
+            };
+          } else {
+            const ans = -(a * a);
+            const opts = buildUniqueOptions(ans, [a * a, -a * 2, a * 2], (k) => ans - k);
+            return {
+              key: `neg_noparen_${a}`, subId, topic: 'powers', topicLabel: 'Powers & Indices',
+              diff: 2, cmd: 'NEGATIVE POWER TRAP',
+              previewCn: '不带括号的负号平方',
+              q: `Evaluate -${a}<sup>2</sup>`,
+              transCn: `翻译：求 -${a}² 的值`,
+              hintEn: 'By BIDMAS, Indices come BEFORE the front minus sign!',
+              hintCn: '没有括号！按 BIDMAS 先算平方，最后再添负号。',
+              correct: String(ans), opts,
+              expEn: `Without brackets, square first then apply minus: -(${a} × ${a}) = ${ans}.`,
+              expCn: `没有括号时指数只管 ${a}，所以 -${a}² = -(${a}×${a}) = ${ans}。`
+            };
+          }
+        } else {
+          const bossMode = randInt(1, 3);
+          if (bossMode === 1) {
+            const a = randInt(2, 6);
+            const ans = -(a * a * a);
+            const opts = buildUniqueOptions(ans, [a * a * a, -(a * 3), a * a], (k) => ans - k);
+            return {
+              key: `neg_cube_${a}`, subId, topic: 'powers', topicLabel: 'Powers & Indices',
+              diff: 3, cmd: 'NEGATIVE CUBE',
+              previewCn: '负数的奇次方',
+              q: `Evaluate (-${a})<sup>3</sup>`,
+              transCn: `翻译：求 (-${a})³ 的值`,
+              hintEn: 'Three negatives multiplied together: (−) × (−) × (−) = ?',
+              hintCn: '奇数个负数相乘，最终符号是什么？',
+              correct: String(ans), opts,
+              expEn: `(-${a}) × (-${a}) × (-${a}) = ${a * a} × (-${a}) = ${ans}.`,
+              expCn: `负数的奇数次方结果仍为负数：(-${a})³ = ${ans}。`
+            };
+          } else if (bossMode === 2) {
+            // Boss: (-a)² + (-b)² vs -a²
+            const a = randInt(2, 8);
+            const b = randInt(2, 6);
+            const ans = a * a - b * b;
+            const opts = buildUniqueOptions(ans, [-(a * a) - b * b, a * a + b * b, -(a * a) + b * b], (k) => ans + k * 2);
+            return {
+              key: `neg_mix_${a}_${b}`, subId, topic: 'powers', topicLabel: 'Powers & Indices',
+              diff: 3, cmd: 'DOUBLE SIGN TRAP',
+              previewCn: '正负平方混合陷阱（Boss）',
+              q: `Evaluate (-${a})<sup>2</sup> - ${b}<sup>2</sup>`,
+              transCn: `翻译：求 (-${a})² - ${b}² 的值`,
+              hintEn: `Evaluate (-${a})² and ${b}² separately, then subtract.`,
+              hintCn: `第一项有括号变正数，第二项直接减去 ${b}²。`,
+              correct: String(ans), opts,
+              expEn: `(-${a})<sup>2</sup> = ${a * a}, and ${b}<sup>2</sup> = ${b * b}, so ${a * a} - ${b * b} = ${ans}.`,
+              expCn: `(-${a})² = ${a * a}，减去 ${b}² = ${b * b}，得 ${ans}。`
+            };
+          } else {
+            // Boss: -(-a)²
+            const a = randInt(2, 9);
+            const ans = -(a * a);
+            const opts = buildUniqueOptions(ans, [a * a, a * 2, -a * 2], (k) => ans - k * 2);
+            return {
+              key: `neg_dbl_${a}`, subId, topic: 'powers', topicLabel: 'Powers & Indices',
+              diff: 3, cmd: 'DOUBLE MINUS TRAP',
+              previewCn: '双重负号平方陷阱（Boss）',
+              q: `Evaluate -(-${a})<sup>2</sup>`,
+              transCn: `翻译：求 -(-${a})² 的值`,
+              hintEn: 'Do NOT cancel the two minus signs first! Square the bracket first.',
+              hintCn: '千万别先“负负得正”！按 BIDMAS 必须先算 (-a)²，再在外面加负号。',
+              correct: String(ans), opts,
+              expEn: `Square first: (-${a})<sup>2</sup> = ${a * a}. Then apply the outside minus: -(${a * a}) = ${ans}.`,
+              expCn: `先算括号平方得 +${a * a}，再加外面的负号，结果为 ${ans}。`
+            };
+          }
+        }
+      }
+
+      // 7. Index Laws (Diff 1, 2, 3 — now includes hidden x^1, power-of-a-power, & coefficient Boss!)
+      if (subId === 'index_laws') {
+        const chosenDiff = targetDiff || pick([1, 2, 2, 3]);
+        if (chosenDiff === 1) {
+          const base = pick(vars);
+          const a = randInt(2, 6);
+          const b = randInt(2, 6);
+          const ans = `${base}<sup>${a + b}</sup>`;
+          const opts = buildUniqueOptions(ans, [
+            `${base}<sup>${a * b}</sup>`,
+            `2${base}<sup>${a + b}</sup>`,
+            `${base}<sup>${Math.abs(a - b) || 1}</sup>`
+          ], (k) => `${base}<sup>${a + b + k}</sup>`);
+          return {
+            key: `idx_m1_${base}_${a}_${b}`, subId, topic: 'powers', topicLabel: 'Powers & Indices',
+            diff: 1, cmd: 'INDEX LAW: MULTIPLY',
+            previewCn: '同底数幂相乘',
+            q: `Simplify ${base}<sup>${a}</sup> × ${base}<sup>${b}</sup>`,
+            transCn: `翻译：化简 ${base}^${a} × ${base}^${b}`,
+            hintEn: 'Same base multiplied → ADD the indices.',
+            hintCn: '同底数幂相乘：底数不变，指数相加。',
+            correct: ans, opts,
+            expEn: `Multiply same base → <b>ADD</b> indices: ${a} + ${b} = ${a + b} → ${ans}.`,
+            expCn: `同底数幂相乘，底数不变，指数相加：${a} + ${b} = ${a + b}。`
+          };
+        } else if (chosenDiff === 2) {
+          const mode = randInt(1, 3);
+          if (mode === 1) {
+            // Divide
+            const base = Math.random() < 0.35 ? pick(['2', '3', '5', '10']) : pick(vars);
+            const b = randInt(2, 5);
+            const a = b + randInt(2, 6);
+            const ans = `${base}<sup>${a - b}</sup>`;
+            const opts = buildUniqueOptions(ans, [
+              `${base}<sup>${a + b}</sup>`,
+              `${base}<sup>${Math.max(1, Math.round(a / b))}</sup>`,
+              `${base}<sup>${a * b}</sup>`
+            ], (k) => `${base}<sup>${a - b + k}</sup>`);
+            return {
+              key: `idx_d_${base}_${a}_${b}`, subId, topic: 'powers', topicLabel: 'Powers & Indices',
+              diff: 2, cmd: 'INDEX LAW: DIVIDE',
+              previewCn: '同底数幂相除',
+              q: `Simplify ${base}<sup>${a}</sup> ÷ ${base}<sup>${b}</sup>`,
+              transCn: `翻译：化简 ${base}^${a} ÷ ${base}^${b}`,
+              hintEn: 'Same base divided → SUBTRACT the indices (not divide them!).',
+              hintCn: '同底数幂相除：底数不变，指数相减（不是指数相除）。',
+              correct: ans, opts,
+              expEn: `Divide same base → <b>SUBTRACT</b> indices: ${a} - ${b} = ${a - b} → ${ans}.`,
+              expCn: `同底数幂相除，底数不变，指数相减：${a} - ${b} = ${a - b}。`
+            };
+          } else if (mode === 2) {
+            // Power of a power: (x^a)^b
+            const base = pick(['x', 'y', 'a', '2', '3']);
+            const a = randInt(2, 5);
+            const b = randInt(2, 4);
+            const ans = `${base}<sup>${a * b}</sup>`;
+            const opts = buildUniqueOptions(ans, [
+              `${base}<sup>${a + b}</sup>`,
+              `${base}<sup>${Math.pow(a, b)}</sup>`,
+              `${b}${base}<sup>${a}</sup>`
+            ], (k) => `${base}<sup>${a * b + k}</sup>`);
+            return {
+              key: `idx_p_${base}_${a}_${b}`, subId, topic: 'powers', topicLabel: 'Powers & Indices',
+              diff: 2, cmd: 'POWER OF A POWER',
+              previewCn: '幂的乘方 (xᵃ)ᵇ',
+              q: `Simplify (${base}<sup>${a}</sup>)<sup>${b}</sup>`,
+              transCn: `翻译：化简 (${base}^${a})^${b}`,
+              hintEn: 'Bracket with an index outside → MULTIPLY the indices!',
+              hintCn: '幂的乘方：底数不变，两个指数相乘！',
+              correct: ans, opts,
+              expEn: `Power of a power → <b>MULTIPLY</b> indices: ${a} × ${b} = ${a * b} → ${ans}.`,
+              expCn: `幂的乘方，指数相乘：${a} × ${b} = ${a * b}，得 ${ans}。`
+            };
+          } else {
+            // Hidden power of 1 trap: x × x^a = x^(a+1)
+            const v = pick(vars);
+            const a = randInt(3, 8);
+            const ans = `${v}<sup>${a + 1}</sup>`;
+            const opts = buildUniqueOptions(ans, [
+              `${v}<sup>${a}</sup>`,
+              `2${v}<sup>${a}</sup>`,
+              `${v}<sup>${a * 2}</sup>`
+            ], (k) => `${v}<sup>${a + 1 + k}</sup>`);
+            return {
+              key: `idx_h1_${v}_${a}`, subId, topic: 'powers', topicLabel: 'Powers & Indices',
+              diff: 2, cmd: 'HIDDEN INDEX TRAP',
+              previewCn: '隐形 1 次方陷阱',
+              q: `Simplify ${v} × ${v}<sup>${a}</sup>`,
+              transCn: `翻译：化简 ${v} × ${v}^${a}`,
+              hintEn: `Remember that plain ${v} really means ${v}¹!`,
+              hintCn: `别忘了单独的 ${v} 其实是 ${v}¹（隐形的 1 次方）！`,
+              correct: ans, opts,
+              expEn: `${v} has an invisible power of 1: ${v}<sup>1</sup> × ${v}<sup>${a}</sup> = ${v}<sup>1+${a}</sup> = ${ans}.`,
+              expCn: `单独的 ${v} 是 ${v}¹，指数相加 1 + ${a} = ${a + 1}，得 ${ans}。`
+            };
+          }
+        } else {
+          // Diff 3 Boss: Coefficient × Index Laws: 2x^a × 3x^b OR (2x^a)^2
+          const v = pick(['x', 'y', 'a']);
+          if (Math.random() < 0.55) {
+            const c1 = randInt(2, 5);
+            const c2 = randInt(2, 5);
+            const a = randInt(2, 5);
+            const b = randInt(2, 5);
+            const ans = `${c1 * c2}${v}<sup>${a + b}</sup>`;
+            const opts = buildUniqueOptions(ans, [
+              `${c1 + c2}${v}<sup>${a + b}</sup>`,
+              `${c1 * c2}${v}<sup>${a * b}</sup>`,
+              `${c1 + c2}${v}<sup>${a * b}</sup>`
+            ], (k) => `${c1 * c2 + k}${v}<sup>${a + b}</sup>`);
+            return {
+              key: `idx_c_${c1}_${a}_${c2}_${b}_${v}`, subId, topic: 'powers', topicLabel: 'Powers & Indices',
+              diff: 3, cmd: 'COEFFICIENT INDEX BOSS',
+              previewCn: '带系数的同底数幂乘法（Boss）',
+              q: `Simplify ${c1}${v}<sup>${a}</sup> × ${c2}${v}<sup>${b}</sup>`,
+              transCn: `翻译：化简 ${c1}${v}^${a} × ${c2}${v}^${b}`,
+              hintEn: 'MULTIPLY the front numbers, but ADD the powers!',
+              hintCn: '前面系数相乘，右上角指数相加！两件事别混了。',
+              correct: ans, opts,
+              expEn: `Multiply numbers (${c1} × ${c2} = ${c1 * c2}) and ADD indices (${a} + ${b} = ${a + b}) → ${ans}.`,
+              expCn: `系数相乘 ${c1}×${c2}=${c1 * c2}，指数相加 ${a}+${b}=${a + b}，得 ${ans}。`
+            };
+          } else {
+            const c = randInt(2, 5);
+            const a = randInt(2, 5);
+            const p = randInt(2, 3);
+            const ans = `${Math.pow(c, p)}${v}<sup>${a * p}</sup>`;
+            const opts = buildUniqueOptions(ans, [
+              `${c * p}${v}<sup>${a * p}</sup>`,
+              `${c}${v}<sup>${a * p}</sup>`,
+              `${Math.pow(c, p)}${v}<sup>${a + p}</sup>`
+            ], (k) => `${Math.pow(c, p) + k}${v}<sup>${a * p}</sup>`);
+            return {
+              key: `idx_cp_${c}_${a}_${p}_${v}`, subId, topic: 'powers', topicLabel: 'Powers & Indices',
+              diff: 3, cmd: 'BRACKET POWER BOSS',
+              previewCn: '积的乘方（别漏乘方系数！）',
+              q: `Simplify (${c}${v}<sup>${a}</sup>)<sup>${p}</sup>`,
+              transCn: `翻译：化简 (${c}${v}^${a})^${p}`,
+              hintEn: `Apply the outer power ${p} to BOTH the coefficient ${c} AND ${v}^${a}!`,
+              hintCn: `外面的 ${p} 次方既要管系数 ${c}（算 ${c}^${p}），也要管字母的指数！`,
+              correct: ans, opts,
+              expEn: `Raise ${c} to power ${p} (${Math.pow(c, p)}) and multiply indices (${a} × ${p} = ${a * p}) → ${ans}.`,
+              expCn: `系数 ${c}^${p} = ${Math.pow(c, p)}，指数 ${a}×${p} = ${a * p}，得 ${ans}。`
+            };
+          }
+        }
+      }
+
+      // 8. Expand Single Bracket Positive (Diff 1 or 2)
+      if (subId === 'expand_pos') {
+        const v = pick(vars);
+        const wantStd = targetDiff === 2 || (targetDiff === null && Math.random() < 0.45);
+        const a = randInt(2, 8);
+        const b = wantStd ? randInt(2, 4) : 1;
+        const c = pick([-1, 1]) * randInt(2, 9);
+        const inside = fmtLinear(b, c, v);
+        const ans = fmtLinear(a * b, a * c, v);
+        const opts = buildUniqueOptions(ans, [
+          fmtLinear(a * b, c, v),
+          fmtLinear(a * b, -a * c, v),
+          fmtLinear(a + b, a + c, v)
+        ], (k) => fmtLinear(a * b, a * c + k, v));
+        return {
+          key: `exp_p_${a}_${b}_${c}_${v}`, subId, topic: 'expand', topicLabel: 'Expand Brackets',
+          diff: b > 1 ? 2 : 1, cmd: 'EXPAND',
+          previewCn: '正数去括号展开',
+          q: `Expand ${a}(${inside})`,
+          transCn: `翻译：展开 ${a}(${inside})`,
+          hintEn: `Multiply ${a} by BOTH terms inside the bracket.`,
+          hintCn: `把括号外的 ${a} 分别乘给里面的每一项，别漏乘第二项！`,
+          correct: ans, opts,
+          expEn: `Multiply ${a} by every term inside: ${a}(${inside}) = ${ans}.`,
+          expCn: `括号外的 ${a} 分别乘以每一项，得到 ${ans}。`
+        };
+      }
+
+      // 9. Expand Negative Trap (Diff 2 or 3 — includes implicit -1 trap -(bx - c)!)
+      if (subId === 'expand_neg') {
+        const v = pick(vars);
+        const wantBoss = targetDiff === 3 || (targetDiff === null && Math.random() < 0.35);
+        if (wantBoss) {
+          // Implicit -1 bracket or constant - bracket: e.g. 10 - (3x - 4) or -(2x - 7)
+          if (Math.random() < 0.5) {
+            const b = randInt(1, 4);
+            const c = pick([-1, 1]) * randInt(2, 9);
+            const inside = fmtLinear(b, c, v);
+            const ans = fmtLinear(-b, -c, v);
+            const opts = buildUniqueOptions(ans, [
+              fmtLinear(-b, c, v),
+              fmtLinear(b, -c, v),
+              fmtLinear(-b - 1, -c, v)
+            ], (k) => fmtLinear(-b, -c + k, v));
+            return {
+              key: `exp_n1_${b}_${c}_${v}`, subId, topic: 'expand', topicLabel: 'Expand Brackets',
+              diff: 3, cmd: 'IMPLICIT -1 TRAP',
+              previewCn: '纯负号去括号（隐形 -1）',
+              q: `Expand -(${inside})`,
+              transCn: `翻译：展开 -(${inside})`,
+              hintEn: 'A minus sign in front of brackets is secretly -1 × (...): flip EVERY sign inside!',
+              hintCn: '括号前的负号其实就是 -1，里面的每一项都要变号！',
+              correct: ans, opts,
+              expEn: `Treat -(...) as -1(...): every sign flips → ${ans}.`,
+              expCn: `把 -(...) 看作 -1 乘进去，括号内各项全部变号得 ${ans}。`
+            };
+          } else {
+            const lead = randInt(5, 14);
+            const b = randInt(1, 3);
+            const c = pick([-1, 1]) * randInt(2, 7);
+            const inside = fmtLinear(b, c, v);
+            const ans = fmtLinear(-b, lead - c, v);
+            const opts = buildUniqueOptions(ans, [
+              fmtLinear(-b, lead + c, v),
+              fmtLinear(b, lead - c, v),
+              fmtLinear(lead - b, -c, v)
+            ], (k) => fmtLinear(-b, lead - c + k, v));
+            return {
+              key: `exp_nsub_${lead}_${b}_${c}_${v}`, subId, topic: 'expand', topicLabel: 'Expand Brackets',
+              diff: 3, cmd: 'SUBTRACT BRACKET BOSS',
+              previewCn: '数字减括号（变号+合并）',
+              q: `Expand &amp; simplify: ${lead} - (${inside})`,
+              transCn: `翻译：展开并化简 ${lead} - (${inside})`,
+              hintEn: `Flip the signs of BOTH terms in (${inside}), then combine with ${lead}.`,
+              hintCn: `先把括号去掉（两项都变号），再把常数和 ${lead} 合并！`,
+              correct: ans, opts,
+              expEn: `${lead} - (${inside}) = ${lead} - ${fmtTerm(b, v)} ${-c >= 0 ? '+ ' + Math.abs(c) : '- ' + Math.abs(c)} = ${ans}.`,
+              expCn: `去括号变号后合并常数项，得到 ${ans}。`
+            };
+          }
+        } else {
+          const a = randInt(2, 7);
+          const b = Math.random() < 0.4 ? randInt(2, 3) : 1;
+          const c = pick([-1, 1]) * randInt(2, 8);
+          const inside = fmtLinear(b, c, v);
+          const ans = fmtLinear(-a * b, -a * c, v);
+          const opts = buildUniqueOptions(ans, [
+            fmtLinear(-a * b, a * c, v),
+            fmtLinear(-a * b, c, v),
+            fmtLinear(a * b, -a * c, v)
+          ], (k) => fmtLinear(-a * b, -a * c + k, v));
+          return {
+            key: `exp_n_${a}_${b}_${c}_${v}`, subId, topic: 'expand', topicLabel: 'Expand Brackets',
+            diff: 2, cmd: 'EXPAND (NEGATIVE TRAP)',
+            previewCn: '负号去括号变号陷阱',
+            q: `Expand -${a}(${inside})`,
+            transCn: `翻译：展开 -${a}(${inside})`,
+            hintEn: `Multiply -${a} by BOTH terms — remember (−) × (−) = (+)!`,
+            hintCn: `用 -${a} 乘两项，小心负负得正、负正得负！`,
+            correct: ans, opts,
+            expEn: `Multiply -${a} by both terms carefully: -${a}(${inside}) = ${ans}.`,
+            expCn: `用 -${a} 分别乘括号里两项，注意变号规则，得 ${ans}。`
+          };
+        }
+      }
+
+      // 10. Expand with Variable Outside (Diff 2 or 3, FIXED 1x² bug!)
+      if (subId === 'expand_var') {
+        const v = pick(['x', 'y', 'a']);
+        const wantBoss = targetDiff === 3 || (targetDiff === null && Math.random() < 0.5);
+        const a = wantBoss ? randInt(2, 5) : 1;
+        const b = wantBoss && Math.random() < 0.55 ? randInt(2, 3) : 1;
+        const c = pick([-1, 1]) * randInt(2, 8);
+        const out = fmtTerm(a, v);
+        const inside = fmtLinear(b, c, v);
+        const ans = fmtQuad(a * b, a * c, 0, v);
+        const trap1 = fmtLinear(a + b, a * c, v);
+        const trap2 = fmtQuad(a * b, c, 0, v);
+        const trap3 = fmtQuad(a * b, 0, a * c, v); // forgot variable on second term, properly formatted (never 1x²!)
+        const opts = buildUniqueOptions(ans, [trap1, trap2, trap3], (k) => fmtQuad(a * b, a * c + k, 0, v));
+        return {
+          key: `exp_v_${a}_${b}_${c}_${v}`, subId, topic: 'expand', topicLabel: 'Expand Brackets',
+          diff: a > 1 || b > 1 ? 3 : 2, cmd: 'EXPAND WITH VARIABLE',
+          previewCn: '括号外带字母展开',
+          q: `Expand ${out}(${inside})`,
+          transCn: `翻译：展开 ${out}(${inside})`,
+          hintEn: `Remember: ${v} × ${v} = ${v}², and don't drop ${v} on the second term!`,
+          hintCn: `注意 ${v} × ${v} = ${v}²（不是 2${v}），第二项也要乘上 ${v}！`,
+          correct: ans, opts,
+          expEn: `${out} × ${fmtTerm(b, v)} = ${fmtQuadTerm(a * b, v)}, and ${out} × (${c}) = ${fmtTerm(a * c, v)} → ${ans}.`,
+          expCn: `${out} 乘以两项后得到 ${ans}，注意字母乘字母变平方。`
+        };
+      }
+
+      // 11. Expand & Simplify Two Brackets (Diff 3 Boss — fixed sign2===1 distractor & added inner coefficients!)
+      if (subId === 'expand_two') {
+        const v = pick(['x', 'a', 'y']);
+        const a = randInt(2, 5);
+        const p = Math.random() < 0.35 ? 2 : 1;
+        const b = pick([-1, 1]) * randInt(1, 5);
+        const sign2 = pick([-1, 1]);
+        const c = randInt(2, 4);
+        const qCoef = Math.random() < 0.3 ? 2 : 1;
+        const d = pick([-1, 1]) * randInt(1, 5);
+        const finalCoef = a * p + sign2 * c * qCoef;
+        if (finalCoef === 0) return generateBySubType('expand_two', targetDiff);
+        const finalConst = a * b + sign2 * c * d;
+
+        const expr = `${a}(${fmtLinear(p, b, v)}) ${sign2 > 0 ? '+' : '-'} ${c}(${fmtLinear(qCoef, d, v)})`;
+        const ans = fmtLinear(finalCoef, finalConst, v);
+        // Smart realistic distractors for both + and - cases
+        const trap1 = sign2 < 0
+          ? fmtLinear(finalCoef, a * b + c * d, v)        // forgot to flip second constant sign
+          : fmtLinear(finalCoef, a * b + d, v);           // forgot to multiply second constant by c
+        const trap2 = fmtLinear(a * p + c * qCoef, finalConst, v);
+        const trap3 = fmtLinear(finalCoef, b + sign2 * c * d, v); // forgot to multiply first constant by a
+        const opts = buildUniqueOptions(ans, [trap1, trap2, trap3], (k) => fmtLinear(finalCoef, finalConst + k * 2, v));
+        return {
+          key: `exp2_${a}_${p}_${b}_${sign2}_${c}_${qCoef}_${d}_${v}`, subId, topic: 'expand', topicLabel: 'Expand Brackets',
+          diff: 3, cmd: 'EXPAND & SIMPLIFY',
+          previewCn: '双括号展开并合并同类项（Boss）',
+          q: `Expand &amp; simplify:<br/>${expr}`,
+          transCn: '翻译：展开并化简上面的双括号代数式',
+          hintEn: `Expand each bracket separately first (${sign2 < 0 ? 'watch the minus sign on the 2nd bracket!' : 'multiply every term'}), then collect like terms.`,
+          hintCn: `先分别把两个括号展开${sign2 < 0 ? '（小心中间的减号变号！）' : ''}，再合并同类项。`,
+          correct: ans, opts,
+          expEn: `(${fmtLinear(a * p, a * b, v)}) and (${fmtLinear(sign2 * c * qCoef, sign2 * c * d, v)}) → Combine like terms = <b>${ans}</b>.`,
+          expCn: `分别展开得 ${fmtLinear(a * p, a * b, v)} 和 ${fmtLinear(sign2 * c * qCoef, sign2 * c * d, v)}，合并同类项得 ${ans}。`
+        };
+      }
+
+      // 12. Vocab Basic (Diff 1 or 2)
+      if (subId === 'vocab_basic') {
+        let pool = VOCAB_BANK.filter(v => !targetDiff || v.diff === targetDiff);
+        if (pool.length === 0) pool = VOCAB_BANK;
+        const unused = pool.filter(v => !gameState.usedKeys.has(v.key));
+        const vItem = unused.length > 0 ? pick(unused) : pick(pool);
+        return {
+          key: vItem.key, subId: 'vocab_basic', topic: 'vocab', topicLabel: 'Math Vocab',
+          diff: vItem.diff, cmd: vItem.cmd, isSentence: true,
+          previewCn: '英文数学核心词汇与指令词',
+          q: vItem.q, transCn: vItem.transCn,
+          hintEn: vItem.hintEn, hintCn: vItem.hintCn,
+          correct: vItem.correct, opts: shuffle(vItem.opts),
+          expEn: vItem.expEn, expCn: vItem.expCn
+        };
+      }
+
+      // 13. NEW: Vocab Boss — English Word Phrase to Algebraic Expression (Diff 3)
+      const v = pick(['x', 'n', 'y', 'm']);
+      const k = randInt(3, 9);
+      const m = randInt(2, 5);
+      const templates = [
+        () => ({
+          key: `vt_less_${k}_${m}_${v}`,
+          q: `Write an expression for: <b>"${k} less than ${m === 2 ? 'twice' : m + ' times'} ${v}"</b>`,
+          transCn: `翻译：写出“比 ${v} 的 ${m} 倍少 ${k}”对应的代数式`,
+          hintEn: '"A less than B" flips the order! Start with B, then subtract A.',
+          hintCn: '英文 "A less than B" 是倒序的！先写 B，再减 A。',
+          correct: `${m}${v} - ${k}`,
+          opts: buildUniqueOptions(`${m}${v} - ${k}`, [`${k} - ${m}${v}`, `${m}(${v} - ${k})`, `${m}${v} + ${k}`], (j) => `${m}${v} - ${k + j}`),
+          expEn: `"${k} less than ${m}${v}" means start with ${m}${v} and subtract ${k}: <b>${m}${v} - ${k}</b> (NOT ${k} - ${m}${v}).`,
+          expCn: `less than 要把后面的放前面，所以是 ${m}${v} - ${k}（不是 ${k} - ${m}${v}！）。`
+        }),
+        () => ({
+          key: `vt_sqsum_${k}_${v}`,
+          q: `Write an expression for: <b>"The square of the sum of ${v} and ${k}"</b>`,
+          transCn: `翻译：写出“${v} 与 ${k} 的和的平方”`,
+          hintEn: 'Find the SUM first (put it in brackets), then square the whole bracket.',
+          hintCn: '先求和（加括号），再把整个括号平方！',
+          correct: `(${v} + ${k})<sup>2</sup>`,
+          opts: buildUniqueOptions(`(${v} + ${k})<sup>2</sup>`, [`${v}<sup>2</sup> + ${k}`, `${v}<sup>2</sup> + ${k}<sup>2</sup>`, `2(${v} + ${k})`], (j) => `(${v} + ${k + j})<sup>2</sup>`),
+          expEn: `Sum first (${v} + ${k}), then square it: <b>(${v} + ${k})<sup>2</sup></b>.`,
+          expCn: `先求和再平方，必须加括号：(${v} + ${k})²。`
+        }),
+        () => ({
+          key: `vt_sumsq_${k}_${v}`,
+          q: `Write an expression for: <b>"${k} more than the square of ${v}"</b>`,
+          transCn: `翻译：写出“比 ${v} 的平方多 ${k}”`,
+          hintEn: 'Square the variable first, then add the number.',
+          hintCn: '先给字母平方，再加上常数。',
+          correct: `${v}<sup>2</sup> + ${k}`,
+          opts: buildUniqueOptions(`${v}<sup>2</sup> + ${k}`, [`(${v} + ${k})<sup>2</sup>`, `2${v} + ${k}`, `${k}${v}<sup>2</sup>`], (j) => `${v}<sup>2</sup> + ${k + j}`),
+          expEn: `The square of ${v} is ${v}<sup>2</sup>; "${k} more than" adds ${k} → <b>${v}<sup>2</sup> + ${k}</b>.`,
+          expCn: `${v} 的平方是 ${v}²，多 ${k} 就是 ${v}² + ${k}。`
+        }),
+        () => ({
+          key: `vt_prod_${m}_${k}_${v}`,
+          q: `Write an expression for: <b>"Multiply the sum of ${v} and ${k} by ${m}"</b>`,
+          transCn: `翻译：写出“把 ${v} 与 ${k} 的和乘以 ${m}”`,
+          hintEn: 'You need brackets so the whole sum gets multiplied!',
+          hintCn: '必须用括号把和包起来，再乘外面的数！',
+          correct: `${m}(${v} + ${k})`,
+          opts: buildUniqueOptions(`${m}(${v} + ${k})`, [`${m}${v} + ${k}`, `${v} + ${m * k}`, `${m}${v} + ${k * 2}`], (j) => `${m}(${v} + ${k + j})`),
+          expEn: `Brackets ensure both ${v} and ${k} are multiplied by ${m}: <b>${m}(${v} + ${k})</b>.`,
+          expCn: `“和”乘以 ${m} 需要加括号：${m}(${v} + ${k})。`
+        }),
+        () => ({
+          key: `vt_half_${k}_${v}`,
+          q: `Write an expression for: <b>"Half of the difference when ${k} is subtracted from ${v}"</b>`,
+          transCn: `翻译：写出“${v} 减去 ${k} 的差的一半”`,
+          hintEn: '"subtracted FROM x" means x comes first, then divide the whole result by 2.',
+          hintCn: 'subtracted from 表示从后面那个数里减，再整体除以 2。',
+          correct: fracH(`${v} - ${k}`, '2'),
+          opts: buildUniqueOptions(fracH(`${v} - ${k}`, '2'), [fracH(`${k} - ${v}`, '2'), `${fracH(v, '2')} - ${k}`, `2(${v} - ${k})`], (j) => fracH(`${v} - ${k + j}`, '2')),
+          expEn: `${k} subtracted from ${v} is (${v} - ${k}); half of it is <b>${fracH(`${v} - ${k}`, '2')}</b>.`,
+          expCn: `从 ${v} 减去 ${k} 是 ${v} - ${k}，一半即整体除以 2。`
+        })
+      ];
+      const item = pick(templates)();
+      return {
+        ...item,
+        subId: 'vocab_translate', topic: 'vocab', topicLabel: 'Math Vocab',
+        diff: 3, cmd: 'WORD TO ALGEBRA (BOSS)', isSentence: true,
+        previewCn: '英文文字题转代数式（Boss 级）'
+      };
+    }
+
+    /* =====================================================================
+     * 5. PERSISTENT STATE, ODDS & CORE ENGINE
+     * ===================================================================== */
+    const STORAGE_KEY = 'chip_bet_pro_v2_state';
+
+    function createDefaultPlayer(name) {
+      return { name, chips: 20, streak: 0, bestStreak: 0, cleared: 0, attempts: 0, correct: 0, refills: 0, roundsPlayed: 0 };
+    }
+
+    const gameState = {
+      is2P: false,
+      activePlayer: 0,
+      players: [createDefaultPlayer('Player 1'), createDefaultPlayer('Player 2')],
+      topicFilter: 'all',
+      diffFilter: 'all',
+      matchFormat: 'free', // 'free' | 'rounds10' | 'target50'
+      blitzSeconds: 0,     // 0 | 15 | 25
+      stealEnabled: true,
+      revengeMode: false,
+      usedKeys: new Set(),
+      lastSubId: null,
+      // Diagnostic tracking
+      subtypeStats: {}, // subId -> { attempts, correct }
+      mistakes: [],     // [{ playerName, subId, qHtml, chosenHtml, correctHtml, expCn }]
+      // Ephemeral round state
+      currentQ: null,
+      currentBet: 0,
+      currentIsAllIn: false,
+      hintUsed: false,
+      phase: 'bet', // 'bet' | 'play' | 'steal-offer' | 'steal-play' | 'result'
+      allInArmed: false,
+      allInTimer: null,
+      stealPot: 0,
+      stealOriginalIdx: 0,
+      stealWrongOpt: null,
+      timerId: null,
+      timerLeft: 0,
+      speedBonusActive: false
+    };
+
+    function saveState() {
+      try {
+        const payload = {
+          is2P: gameState.is2P,
+          activePlayer: gameState.activePlayer,
+          players: gameState.players,
+          topicFilter: gameState.topicFilter,
+          diffFilter: gameState.diffFilter,
+          matchFormat: gameState.matchFormat,
+          blitzSeconds: gameState.blitzSeconds,
+          stealEnabled: gameState.stealEnabled,
+          subtypeStats: gameState.subtypeStats,
+          mistakes: gameState.mistakes.slice(0, 40),
+          usedCount: gameState.usedKeys.size
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch (e) {}
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const d = JSON.parse(raw);
+        if (typeof d.is2P === 'boolean') gameState.is2P = d.is2P;
+        if (typeof d.activePlayer === 'number') gameState.activePlayer = d.activePlayer;
+        if (Array.isArray(d.players) && d.players.length === 2) {
+          gameState.players = d.players.map((p, i) => ({ ...createDefaultPlayer(`Player ${i + 1}`), ...p }));
+        }
+        if (d.topicFilter) gameState.topicFilter = d.topicFilter;
+        if (d.diffFilter !== undefined) gameState.diffFilter = d.diffFilter;
+        if (d.matchFormat) gameState.matchFormat = d.matchFormat;
+        if (typeof d.blitzSeconds === 'number') gameState.blitzSeconds = d.blitzSeconds;
+        if (typeof d.stealEnabled === 'boolean') gameState.stealEnabled = d.stealEnabled;
+        if (d.subtypeStats) gameState.subtypeStats = d.subtypeStats;
+        if (Array.isArray(d.mistakes)) gameState.mistakes = d.mistakes;
+      } catch (e) {}
+    }
+
+    function getActivePlayer() {
+      return gameState.players[gameState.is2P ? gameState.activePlayer : 0];
+    }
+
+    function getPayoutMultiplier(diff) {
+      if (diff === 1) return 1;
+      if (diff === 2) return 1.5;
+      return 2;
+    }
+
+    function calcWinChips(bet, diff, hintUsed = false) {
+      const base = Math.ceil(bet * getPayoutMultiplier(diff));
+      return hintUsed ? Math.max(1, base - 1) : base;
+    }
+
+    function getWeakSubTypes() {
+      const fromMistakes = new Set(gameState.mistakes.map(m => m.subId));
+      Object.entries(gameState.subtypeStats).forEach(([id, st]) => {
+        if (st.attempts > 0 && st.correct / st.attempts < 0.75) fromMistakes.add(id);
+      });
+      return Array.from(fromMistakes).filter(id => SUBTYPE_MAP[id]);
+    }
+
+    function getNextQuestion() {
+      let candidates;
+      if (gameState.revengeMode) {
+        const weakIds = getWeakSubTypes();
+        candidates = weakIds.length > 0 ? weakIds.map(id => SUBTYPE_MAP[id]) : SUBTYPES;
+      } else {
+        candidates = SUBTYPES.filter(s => {
+          const topicOk = gameState.topicFilter === 'all' || s.topic === gameState.topicFilter;
+          const diffOk = gameState.diffFilter === 'all' || s.diffs.includes(Number(gameState.diffFilter));
+          return topicOk && diffOk;
+        });
+      }
+      if (candidates.length === 0) candidates = SUBTYPES;
+
+      const targetDiff = (!gameState.revengeMode && gameState.diffFilter !== 'all')
+        ? Number(gameState.diffFilter)
+        : null;
+
+      const pool = candidates.length > 1
+        ? candidates.filter(s => s.id !== gameState.lastSubId)
+        : candidates;
+
+      for (let attempt = 0; attempt < 45; attempt++) {
+        const sub = pick(pool);
+        const q = generateBySubType(sub.id, targetDiff);
+        if (!gameState.usedKeys.has(q.key)) {
+          return q;
+        }
+      }
+
+      // If narrow static pool was exhausted, clear only keys for this candidate set and retry cleanly
+      const sub = pick(pool);
+      const q = generateBySubType(sub.id, targetDiff);
+      gameState.usedKeys.delete(q.key);
+      showToast('♻️ 该细分题库已完成一轮，已自动补充新循环！');
+      return q;
+    }
+
+    function diffBadgeText(d) {
+      if (d === 1) return '★ CHILL';
+      if (d === 2) return '★★ STANDARD';
+      return '★★★ BOSS';
+    }
+
+    /* =====================================================================
+     * 6. UI RENDERING & GAME LOOP
+     * ===================================================================== */
+    function updateStatsUI(animated = false) {
+      const p0 = gameState.players[0];
+      const p1 = gameState.players[1];
+
+      const setChips = (id, val) => {
+        const el = document.getElementById(id);
+        if (animated) animateChipNumber(el, val);
+        else el.textContent = val;
+      };
+
+      // Solo
+      setChips('solo-chips', p0.chips);
+      document.getElementById('solo-streak').textContent = p0.streak;
+      document.getElementById('solo-cleared').textContent = p0.cleared;
+      const acc0 = p0.attempts === 0 ? 100 : Math.round((p0.correct / p0.attempts) * 100);
+      document.getElementById('solo-acc').textContent = `${acc0}%`;
+
+      // 2P
+      document.getElementById('p1-name').textContent = p0.name;
+      document.getElementById('p2-name').textContent = p1.name;
+      setChips('p1-chips', p0.chips);
+      document.getElementById('p1-streak').textContent = p0.streak;
+      document.getElementById('p1-cleared').textContent = p0.cleared;
+      document.getElementById('p1-acc').textContent = `${acc0}%`;
+
+      const acc1 = p1.attempts === 0 ? 100 : Math.round((p1.correct / p1.attempts) * 100);
+      setChips('p2-chips', p1.chips);
+      document.getElementById('p2-streak').textContent = p1.streak;
+      document.getElementById('p2-cleared').textContent = p1.cleared;
+      document.getElementById('p2-acc').textContent = `${acc1}%`;
+
+      // 2P active highlight
+      const c1 = document.getElementById('p1-card');
+      const c2 = document.getElementById('p2-card');
+      const b1 = document.getElementById('p1-turn-badge');
+      const b2 = document.getElementById('p2-turn-badge');
+      const table = document.getElementById('game-table');
+      const strip = document.getElementById('turn-strip');
+
+      document.getElementById('stats-solo').classList.toggle('hidden', gameState.is2P);
+      document.getElementById('stats-2p').classList.toggle('hidden', !gameState.is2P);
+      document.getElementById('players-icon').textContent = gameState.is2P ? '👥' : '👤';
+      document.getElementById('players-label').textContent = gameState.is2P ? 'Twin 2P' : 'Solo Mode';
+
+      if (gameState.is2P) {
+        strip.classList.remove('hidden');
+        const activeP = getActivePlayer();
+        const isP1 = gameState.activePlayer === 0;
+        c1.className = `glass-panel player-card ${isP1 ? 'active-p1 neon-cyan' : 'inactive'}`;
+        c2.className = `glass-panel player-card ${!isP1 ? 'active-p2 neon-fuchsia' : 'inactive'}`;
+        b1.classList.toggle('hidden', !isP1);
+        b2.classList.toggle('hidden', isP1);
+        table.classList.toggle('turn-border-p1', isP1);
+        table.classList.toggle('turn-border-p2', !isP1);
+        strip.className = `turn-strip ${isP1 ? 'turn-strip-p1' : 'turn-strip-p2'}`;
+        document.getElementById('turn-strip-label').textContent = `🎯 ACTIVE TURN: ${activeP.name}`;
+        document.getElementById('turn-strip-chips').textContent = `🪙 ${activeP.chips} CHIPS`;
+      } else {
+        strip.classList.add('hidden');
+        table.classList.remove('turn-border-p1', 'turn-border-p2');
+      }
+
+      // Header wrong badge & status pills
+      const wb = document.getElementById('wrong-badge');
+      wb.textContent = gameState.mistakes.length;
+      wb.classList.toggle('hidden', gameState.mistakes.length === 0);
+
+      document.getElementById('unique-count').textContent = gameState.usedKeys.size;
+      document.getElementById('revenge-banner').classList.toggle('hidden', !gameState.revengeMode);
+
+      const blitzInd = document.getElementById('blitz-indicator');
+      blitzInd.textContent = `⚡ BLITZ ${gameState.blitzSeconds}s`;
+      blitzInd.classList.toggle('hidden', gameState.blitzSeconds === 0);
+
+      document.getElementById('steal-indicator').classList.toggle('hidden', !(gameState.is2P && gameState.stealEnabled));
+
+      // Match banner
+      const mBanner = document.getElementById('match-banner');
+      if (gameState.matchFormat === 'free') {
+        mBanner.classList.add('hidden');
+      } else {
+        mBanner.classList.remove('hidden');
+        if (gameState.matchFormat === 'rounds10') {
+          const total = gameState.is2P
+            ? Math.min(10, Math.floor((p0.roundsPlayed + p1.roundsPlayed) / 2) + 1)
+            : Math.min(10, p0.roundsPlayed + 1);
+          document.getElementById('match-progress-text').textContent =
+            `🏆 10-Round Match • Round ${total} / 10`;
+          document.getElementById('match-extra-text').textContent = gameState.is2P
+            ? `${p0.name}: ${p0.chips} 🪙 vs ${p1.name}: ${p1.chips} 🪙`
+            : `Target: Maximize Chips!`;
+        } else {
+          document.getElementById('match-progress-text').textContent =
+            `🏆 Race to 50 Chips! 先达 50 筹码获胜`;
+          const maxC = gameState.is2P ? Math.max(p0.chips, p1.chips) : p0.chips;
+          document.getElementById('match-extra-text').textContent = `Leader: ${maxC} / 50 🪙`;
+        }
+      }
+    }
+
+    function disarmAllIn() {
+      gameState.allInArmed = false;
+      clearTimeout(gameState.allInTimer);
+      const btn = document.getElementById('bet-all');
+      if (btn) {
+        btn.classList.remove('armed', 'pulse-confirm');
+        document.getElementById('bet-all-label').textContent = 'ALL-IN 🔥';
+      }
+    }
+
+    function refreshBetButtonsUI() {
+      const player = getActivePlayer();
+      const q = gameState.currentQ;
+      if (!q) return;
+      [1, 2, 3, 5].forEach(amt => {
+        const btn = document.getElementById(`bet-${amt}`);
+        const canAfford = player.chips >= amt;
+        btn.disabled = !canAfford;
+        document.getElementById(`bet-win-${amt}`).textContent = `Win +${calcWinChips(amt, q.diff)}`;
+      });
+      document.getElementById('bet-win-all').textContent = `Win +${calcWinChips(player.chips, q.diff)}`;
+      document.getElementById('streak-bonus-pill').classList.toggle('hidden', player.streak < 2);
+    }
+
+    // forceNew = true generates a fresh question; false preserves current pending preview (prevents anti-reroll exploit!)
+    function renderBetScreen(forceNew = true) {
+      stopTimer();
+      disarmAllIn();
+      updateStatsUI();
+
+      const player = getActivePlayer();
+      const zeroEl = document.getElementById('state-zero');
+      const betEl = document.getElementById('state-bet');
+      const playEl = document.getElementById('state-play');
+
+      playEl.classList.add('hidden');
+      if (player.chips <= 0) {
+        zeroEl.classList.remove('hidden');
+        betEl.classList.add('hidden');
+        document.getElementById('zero-player-text').textContent = gameState.is2P
+          ? `${player.name}'s stack hit zero.`
+          : 'Your stack hit zero.';
+        gameState.phase = 'zero';
+        return;
+      }
+
+      zeroEl.classList.add('hidden');
+      betEl.classList.remove('hidden');
+      gameState.phase = 'bet';
+
+      if (forceNew || !gameState.currentQ) {
+        gameState.currentQ = getNextQuestion();
+      }
+      const q = gameState.currentQ;
+
+      document.getElementById('preview-topic').textContent = q.topicLabel;
+      document.getElementById('preview-diff').textContent = diffBadgeText(q.diff);
+      document.getElementById('preview-cmd').textContent = q.cmd;
+      document.getElementById('preview-cn').textContent = q.previewCn;
+
+      const mult = getPayoutMultiplier(q.diff);
+      const oddsEl = document.getElementById('preview-odds');
+      if (mult === 1) {
+        oddsEl.className = 'odds-callout odds-1';
+        oddsEl.textContent = '💰 PAYOUT ODDS: 1× (Standard Return)';
+      } else if (mult === 1.5) {
+        oddsEl.className = 'odds-callout odds-15';
+        oddsEl.textContent = '💰 PAYOUT ODDS: 1.5× ON WIN (+50% Bonus!)';
+      } else {
+        oddsEl.className = 'odds-callout odds-2';
+        oddsEl.textContent = '🔥 BOSS JACKPOT ODDS: 2× DOUBLE PAYOUT!';
+      }
+
+      refreshBetButtonsUI();
+    }
+
+    function handleAllInClick() {
+      const player = getActivePlayer();
+      if (player.chips <= 0) return;
+      if (!gameState.allInArmed) {
+        SoundFX.tap();
+        gameState.allInArmed = true;
+        const btn = document.getElementById('bet-all');
+        btn.classList.add('armed', 'pulse-confirm');
+        document.getElementById('bet-all-label').textContent = `CONFIRM (${player.chips}🪙)?`;
+        clearTimeout(gameState.allInTimer);
+        gameState.allInTimer = setTimeout(disarmAllIn, 3200);
+        return;
+      }
+      disarmAllIn();
+      lockBet('ALL');
+    }
+
+    function lockBet(amount) {
+      const player = getActivePlayer();
+      if (player.chips <= 0 || gameState.phase !== 'bet') return;
+      disarmAllIn();
+      SoundFX.bet();
+
+      const betVal = amount === 'ALL' ? player.chips : Math.min(amount, player.chips);
+      gameState.currentBet = betVal;
+      gameState.currentIsAllIn = (amount === 'ALL');
+      gameState.hintUsed = false;
+      gameState.phase = 'play';
+
+      const q = gameState.currentQ;
+      // Only mark as seen/used once actually revealed!
+      gameState.usedKeys.add(q.key);
+      gameState.lastSubId = q.subId;
+      document.getElementById('unique-count').textContent = gameState.usedKeys.size;
+
+      document.getElementById('state-bet').classList.add('hidden');
+      document.getElementById('state-play').classList.remove('hidden');
+      document.getElementById('feedback-card').classList.add('hidden');
+      document.getElementById('steal-card').classList.add('hidden');
+      document.getElementById('play-hint-box').classList.add('hidden');
+      document.getElementById('scratchpad-wrap').classList.add('hidden');
+      document.getElementById('btn-scratch').classList.remove('active');
+
+      const hintBtn = document.getElementById('btn-hint');
+      hintBtn.disabled = false;
+      hintBtn.style.opacity = '1';
+      const baseWin = calcWinChips(betVal, q.diff, false);
+      hintBtn.innerHTML = baseWin > 1
+        ? `💡 Hint <span class="cn-hint">锦囊 (-1赢奖)</span>`
+        : `💡 Hint <span class="cn-hint">免费锦囊</span>`;
+
+      document.getElementById('play-topic').textContent = q.topicLabel;
+      document.getElementById('play-diff').textContent = diffBadgeText(q.diff);
+      const mult = getPayoutMultiplier(q.diff);
+      document.getElementById('play-odds-badge').textContent = `${mult}× ODDS`;
+      document.getElementById('locked-bet-badge').textContent =
+        amount === 'ALL'
+          ? `🔥 ALL-IN: ${betVal} CHIPS → WIN +${baseWin}`
+          : `BET: ${betVal} 🪙 → WIN +${baseWin}`;
+
+      document.getElementById('play-cmd').textContent = q.cmd;
+      const qEl = document.getElementById('play-question');
+      qEl.innerHTML = q.q;
+      qEl.className = q.isSentence ? 'q-text q-sentence' : 'q-text math-expr';
+      document.getElementById('play-cn-trans').textContent = q.transCn || '';
+
+      // Render 4 options with A/B/C/D badges and smart long-text detection
+      const grid = document.getElementById('options-grid');
+      grid.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+      const isLongText = q.opts.some(o => stripHtml(o).length > 15);
+
+      q.opts.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'btn-arcade opt-btn';
+        btn.dataset.optIndex = String(idx);
+        btn.dataset.isCorrect = (opt === q.correct) ? '1' : '0';
+        btn.innerHTML = `<span class="opt-letter">${letters[idx]}</span><span class="opt-content ${isLongText ? 'opt-long' : 'math-expr'}">${opt}</span>`;
+        btn.onclick = () => resolveAnswer(opt, btn);
+        grid.appendChild(btn);
+      });
+
+      clearScratchpad();
+      startTimer();
+    }
+
+    function useHint() {
+      if ((gameState.phase !== 'play' && gameState.phase !== 'steal-play') || gameState.hintUsed) return;
+      SoundFX.tap();
+      gameState.hintUsed = true;
+      const q = gameState.currentQ;
+      const box = document.getElementById('play-hint-box');
+      box.innerHTML = `<b>💡 Strategy Hint:</b> ${q.hintEn}<div class="cn-hint" style="color:#67e8f9;margin-top:3px;">锦囊：${q.hintCn}</div>`;
+      box.classList.remove('hidden');
+
+      const hintBtn = document.getElementById('btn-hint');
+      hintBtn.disabled = true;
+      hintBtn.style.opacity = '0.45';
+
+      if (gameState.phase === 'play') {
+        const adjWin = calcWinChips(gameState.currentBet, q.diff, true);
+        document.getElementById('locked-bet-badge').textContent =
+          `BET: ${gameState.currentBet} 🪙 → WIN +${adjWin} (Hint Used)`;
+      }
+    }
+
+    /* =====================================================================
+     * 7. BLITZ SPEED TIMER
+     * ===================================================================== */
+    function startTimer() {
+      stopTimer();
+      const wrap = document.getElementById('timer-wrap');
+      if (!gameState.blitzSeconds) {
+        wrap.classList.add('hidden');
+        gameState.speedBonusActive = false;
+        return;
+      }
+      wrap.classList.remove('hidden');
+      gameState.timerLeft = gameState.blitzSeconds * 10; // tenths of a second
+      gameState.speedBonusActive = true;
+      const total = gameState.timerLeft;
+      const fill = document.getElementById('timer-fill');
+      const secEl = document.getElementById('timer-sec');
+
+      fill.style.width = '100%';
+      fill.classList.remove('warn');
+      secEl.textContent = `${gameState.blitzSeconds.toFixed(1)}s`;
+
+      gameState.timerId = setInterval(() => {
+        gameState.timerLeft--;
+        const pct = Math.max(0, (gameState.timerLeft / total) * 100);
+        fill.style.width = `${pct}%`;
+        if (pct < 35) fill.classList.add('warn');
+        secEl.textContent = `${(gameState.timerLeft / 10).toFixed(1)}s`;
+        if (gameState.timerLeft <= 0) {
+          stopTimer();
+          gameState.speedBonusActive = false;
+          secEl.textContent = 'Speed bonus expired (keep solving!)';
+        }
+      }, 100);
+    }
+
+    function stopTimer() {
+      if (gameState.timerId) {
+        clearInterval(gameState.timerId);
+        gameState.timerId = null;
+      }
+    }
+
+    /* =====================================================================
+     * 8. RESOLVE ANSWER & 2P STEAL MECHANIC
+     * ===================================================================== */
+    function recordDiagnostic(subId, isCorrect, player, selectedOpt, q) {
+      if (!gameState.subtypeStats[subId]) {
+        gameState.subtypeStats[subId] = { attempts: 0, correct: 0 };
+      }
+      gameState.subtypeStats[subId].attempts++;
+      if (isCorrect) {
+        gameState.subtypeStats[subId].correct++;
+      } else {
+        gameState.mistakes.unshift({
+          playerName: gameState.is2P ? player.name : 'Solo',
+          subId,
+          qHtml: q.q,
+          chosenHtml: selectedOpt,
+          correctHtml: q.correct,
+          expCn: q.expCn
+        });
+        if (gameState.mistakes.length > 40) gameState.mistakes.pop();
+      }
+    }
+
+    function highlightCorrectButton() {
+      document.querySelectorAll('#options-grid button').forEach(b => {
+        b.disabled = true;
+        if (b.dataset.isCorrect === '1') {
+          b.classList.add('opt-correct', 'neon-emerald');
+        }
+      });
+    }
+
+    function resolveAnswer(selected, clickedBtn) {
+      if (gameState.phase === 'steal-play') {
+        resolveStealAnswer(selected, clickedBtn);
+        return;
+      }
+      if (gameState.phase !== 'play') return;
+      stopTimer();
+
+      const player = getActivePlayer();
+      const q = gameState.currentQ;
+      const isCorrect = (selected === q.correct);
+
+      player.attempts++;
+      player.roundsPlayed++;
+      recordDiagnostic(q.subId, isCorrect, player, selected, q);
+
+      if (isCorrect) {
+        gameState.phase = 'result';
+        highlightCorrectButton();
+
+        player.correct++;
+        player.cleared++;
+        player.streak++;
+        if (player.streak > player.bestStreak) player.bestStreak = player.streak;
+
+        const baseWin = calcWinChips(gameState.currentBet, q.diff, gameState.hintUsed);
+        const streakBonus = player.streak >= 3 ? 1 : 0;
+        const speedBonus = gameState.speedBonusActive ? 1 : 0;
+        const totalWin = baseWin + streakBonus + speedBonus;
+        player.chips += totalWin;
+
+        const bonusNotes = [];
+        if (getPayoutMultiplier(q.diff) > 1) bonusNotes.push(`${getPayoutMultiplier(q.diff)}× Odds`);
+        if (streakBonus) bonusNotes.push('+1 🔥 Streak');
+        if (speedBonus) bonusNotes.push('+1 ⚡ Speed');
+
+        if (streakBonus || q.diff === 3 || gameState.currentIsAllIn) {
+          SoundFX.streakWin();
+          launchConfetti(90);
+        } else {
+          SoundFX.win();
+          launchConfetti(50);
+        }
+        spawnFloatingDelta(`+${totalWin} 🪙`, '#6ee7b7');
+
+        showFeedbackCard(
+          true,
+          streakBonus ? '🔥' : '🎉',
+          `WIN! +${totalWin} Chips! ${bonusNotes.length ? '(' + bonusNotes.join(' · ') + ')' : ''}`,
+          q
+        );
+        updateStatsUI(true);
+        saveState();
+        checkMatchEnd();
+      } else {
+        player.streak = 0;
+        const lost = Math.min(player.chips, gameState.currentBet);
+        player.chips = Math.max(0, player.chips - gameState.currentBet);
+        SoundFX.lose();
+        spawnFloatingDelta(`-${lost} 🪙`, '#fda4af');
+        clickedBtn.classList.add('animate-shake', 'opt-wrong', 'neon-rose');
+        clickedBtn.disabled = true;
+
+        updateStatsUI(true);
+        saveState();
+
+        // Check if 2P Steal Challenge should trigger!
+        const opponentIdx = gameState.activePlayer === 0 ? 1 : 0;
+        const opponent = gameState.players[opponentIdx];
+        if (gameState.is2P && gameState.stealEnabled && opponent.chips > 0) {
+          gameState.phase = 'steal-offer';
+          gameState.stealOriginalIdx = gameState.activePlayer;
+          gameState.stealPot = Math.max(2, lost);
+          gameState.stealWrongOpt = selected;
+          // Temporarily disable remaining option buttons until opponent accepts steal
+          document.querySelectorAll('#options-grid button').forEach(b => b.disabled = true);
+
+          const sc = document.getElementById('steal-card');
+          document.getElementById('steal-title').textContent = `🔥 ${opponent.name} STEAL CHANCE! 反杀抢答！`;
+          document.getElementById('steal-sub').innerHTML =
+            `${player.name} missed and lost <b>${lost} 🪙</b>! Does <b>${opponent.name}</b> want to steal <b>+${gameState.stealPot} 🪙</b> from the remaining 3 choices? <span class="cn-hint" style="display:block;color:#fde68a;margin-top:3px;">答对直接拿走 +${gameState.stealPot} 筹码，答错仅扣 1 筹码！</span>`;
+          sc.classList.remove('hidden');
+          sc.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          return;
+        }
+
+        // Standard reveal
+        gameState.phase = 'result';
+        highlightCorrectButton();
+        showFeedbackCard(
+          false,
+          '💡',
+          `Lost ${lost} ${lost === 1 ? 'Chip' : 'Chips'} — Correct: <span class="math-expr" style="color:#fff;">${q.correct}</span>`,
+          q
+        );
+        checkMatchEnd();
+      }
+    }
+
+    function acceptSteal() {
+      if (gameState.phase !== 'steal-offer') return;
+      SoundFX.steal();
+      gameState.phase = 'steal-play';
+      const oppIdx = gameState.stealOriginalIdx === 0 ? 1 : 0;
+      const opp = gameState.players[oppIdx];
+
+      document.getElementById('steal-card').classList.add('hidden');
+      document.getElementById('locked-bet-badge').textContent = `⚡ ${opp.name} STEALING +${gameState.stealPot} 🪙!`;
+
+      // Re-enable the 3 remaining options
+      document.querySelectorAll('#options-grid button').forEach(b => {
+        if (b.classList.contains('opt-wrong')) {
+          b.classList.add('opt-crossed');
+          b.disabled = true;
+        } else {
+          b.disabled = false;
+        }
+      });
+      showToast(`⚡ ${opp.name}，请从剩下 3 个选项中抢答！`);
+    }
+
+    function skipSteal() {
+      if (gameState.phase !== 'steal-offer') return;
+      SoundFX.tap();
+      document.getElementById('steal-card').classList.add('hidden');
+      gameState.phase = 'result';
+      highlightCorrectButton();
+      const q = gameState.currentQ;
+      showFeedbackCard(
+        false,
+        '💡',
+        `Steal skipped — Correct: <span class="math-expr" style="color:#fff;">${q.correct}</span>`,
+        q
+      );
+      checkMatchEnd();
+    }
+
+    function resolveStealAnswer(selected, clickedBtn) {
+      gameState.phase = 'result';
+      const oppIdx = gameState.stealOriginalIdx === 0 ? 1 : 0;
+      const opp = gameState.players[oppIdx];
+      const q = gameState.currentQ;
+      const isCorrect = (selected === q.correct);
+
+      opp.attempts++;
+      highlightCorrectButton();
+      recordDiagnostic(q.subId, isCorrect, opp, selected, q);
+
+      if (isCorrect) {
+        opp.correct++;
+        opp.cleared++;
+        opp.chips += gameState.stealPot;
+        SoundFX.streakWin();
+        launchConfetti(85);
+        spawnFloatingDelta(`⚡ STEAL +${gameState.stealPot} 🪙`, '#f0abfc');
+        showFeedbackCard(
+          true,
+          '⚡',
+          `STEAL SUCCESS! ${opp.name} grabbed +${gameState.stealPot} Chips!`,
+          q
+        );
+      } else {
+        opp.chips = Math.max(0, opp.chips - 1);
+        SoundFX.lose();
+        clickedBtn.classList.add('animate-shake', 'opt-wrong', 'neon-rose');
+        spawnFloatingDelta(`-1 🪙`, '#fda4af');
+        showFeedbackCard(
+          false,
+          '💥',
+          `${opp.name}'s steal missed (-1 Chip) — Correct: <span class="math-expr" style="color:#fff;">${q.correct}</span>`,
+          q
+        );
+      }
+      updateStatsUI(true);
+      saveState();
+      checkMatchEnd();
+    }
+
+    function showFeedbackCard(isWin, icon, headlineHtml, q) {
+      const fbCard = document.getElementById('feedback-card');
+      fbCard.className = `feedback-card ${isWin ? 'fb-win' : 'fb-lose'} animate-pop`;
+      document.getElementById('fb-icon').textContent = icon;
+      const head = document.getElementById('fb-headline');
+      head.style.color = isWin ? '#6ee7b7' : '#fda4af';
+      head.innerHTML = headlineHtml;
+      document.getElementById('fb-explain-en').innerHTML = q.expEn;
+      document.getElementById('fb-explain-cn').textContent = q.expCn;
+      fbCard.classList.remove('hidden');
+      setTimeout(() => fbCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 60);
+    }
+
+    function nextRound() {
+      if (gameState.phase !== 'result') return;
+      SoundFX.tap();
+      if (gameState.is2P) {
+        gameState.activePlayer = gameState.activePlayer === 0 ? 1 : 0;
+      }
+      renderBetScreen(true);
+      saveState();
+    }
+
+    /* =====================================================================
+     * 9. MATCH END & PODIUM
+     * ===================================================================== */
+    function checkMatchEnd() {
+      if (gameState.matchFormat === 'free') return;
+      const p0 = gameState.players[0];
+      const p1 = gameState.players[1];
+
+      let ended = false;
+      if (gameState.matchFormat === 'target50') {
+        if (gameState.is2P ? (p0.chips >= 50 || p1.chips >= 50) : p0.chips >= 50) ended = true;
+      } else if (gameState.matchFormat === 'rounds10') {
+        if (gameState.is2P ? (p0.roundsPlayed >= 10 && p1.roundsPlayed >= 10) : p0.roundsPlayed >= 10) ended = true;
+      }
+
+      if (!ended) return;
+
+      SoundFX.fanfare();
+      launchConfetti(140);
+
+      const title = document.getElementById('podium-title');
+      const sub = document.getElementById('podium-sub');
+      const scores = document.getElementById('podium-scores');
+
+      if (gameState.is2P) {
+        const p1Win = p0.chips > p1.chips;
+        const tie = p0.chips === p1.chips;
+        title.textContent = tie ? "IT'S A TIE! 平局！" : `🏆 ${p1Win ? p0.name : p1.name} WINS!`;
+        sub.textContent = gameState.matchFormat === 'target50'
+          ? 'First to reach 50 Chips!'
+          : '10-Round Twin Battle Complete!';
+        scores.style.gridTemplateColumns = 'repeat(2, minmax(0, 1fr))';
+        scores.innerHTML = [p0, p1].map((p, idx) => {
+          const isW = !tie && ((idx === 0 && p1Win) || (idx === 1 && !p1Win));
+          const acc = p.attempts ? Math.round((p.correct / p.attempts) * 100) : 100;
+          return `
+            <div class="podium-card ${isW ? 'winner' : ''}">
+              <div style="font-weight:800;font-size:1rem;">${isW ? '👑 ' : ''}${p.name}</div>
+              <div class="font-mono" style="font-size:2rem;font-weight:900;color:#fcd34d;margin:6px 0;">${p.chips} 🪙</div>
+              <div style="font-size:0.76rem;color:#94a3b8;">Accuracy: ${acc}% · Best 🔥 ${p.bestStreak}</div>
+            </div>
+          `;
+        }).join('');
+      } else {
+        const acc = p0.attempts ? Math.round((p0.correct / p0.attempts) * 100) : 100;
+        title.textContent = `🎉 CHALLENGE COMPLETE!`;
+        sub.textContent = gameState.matchFormat === 'target50' ? 'You reached 50 Chips!' : '10-Round Challenge Finished!';
+        scores.style.gridTemplateColumns = '1fr';
+        scores.innerHTML = `
+          <div class="podium-card winner">
+            <div class="font-mono" style="font-size:2.3rem;font-weight:900;color:#fcd34d;">${p0.chips} 🪙</div>
+            <div style="font-size:0.85rem;color:#e2e8f0;margin-top:4px;">Accuracy: ${acc}% · Cleared: ${p0.cleared} · Best Streak: 🔥 ${p0.bestStreak}</div>
+          </div>
+        `;
+      }
+      document.getElementById('modal-podium').classList.remove('hidden');
+    }
+
+    function restartMatch() {
+      closeModal('modal-podium');
+      gameState.players.forEach(p => {
+        p.chips = 20; p.streak = 0; p.bestStreak = 0;
+        p.cleared = 0; p.attempts = 0; p.correct = 0; p.refills = 0; p.roundsPlayed = 0;
+      });
+      gameState.activePlayer = 0;
+      renderBetScreen(true);
+      saveState();
+      showToast('🔁 New match started! 新比赛开始！');
+    }
+
+    /* =====================================================================
+     * 10. CONTROLS, FILTERS, DIAGNOSTICS & SETTINGS
+     * ===================================================================== */
+    function updateFilterPills() {
+      document.querySelectorAll('.topic-pill').forEach(btn => {
+        btn.classList.toggle('active-topic', btn.dataset.topic === gameState.topicFilter);
+      });
+      document.querySelectorAll('.diff-pill').forEach(btn => {
+        btn.classList.toggle('active-diff', String(btn.dataset.diff) === String(gameState.diffFilter));
+      });
+    }
+
+    function setTopicFilter(topic) {
+      if (gameState.topicFilter === topic && !gameState.revengeMode) return; // Anti-reroll!
+      SoundFX.tap();
+      gameState.revengeMode = false;
+      gameState.topicFilter = topic;
+      updateFilterPills();
+      saveState();
+      if (gameState.phase === 'bet') renderBetScreen(true);
+      else showToast('Topic updated for next round! 下局生效');
+    }
+
+    function setDiffFilter(diff) {
+      if (String(gameState.diffFilter) === String(diff) && !gameState.revengeMode) return; // Anti-reroll!
+      SoundFX.tap();
+      gameState.revengeMode = false;
+      gameState.diffFilter = diff;
+      updateFilterPills();
+      saveState();
+      if (gameState.phase === 'bet') renderBetScreen(true);
+      else showToast('Level updated for next round! 下局生效');
+    }
+
+    function togglePlayerMode() {
+      SoundFX.tap();
+      gameState.is2P = !gameState.is2P;
+      updateStatsUI();
+      saveState();
+      if (gameState.phase === 'bet' || gameState.phase === 'zero') {
+        renderBetScreen(false); // Preserve pending question!
+      }
+    }
+
+    function selectActivePlayer(idx) {
+      if (!gameState.is2P || gameState.activePlayer === idx) return;
+      if (gameState.phase === 'play' || gameState.phase === 'steal-offer' || gameState.phase === 'steal-play') {
+        showToast('请先完成当前题目再切换玩家！');
+        return;
+      }
+      SoundFX.tap();
+      gameState.activePlayer = idx;
+      updateStatsUI();
+      saveState();
+      if (gameState.phase === 'bet' || gameState.phase === 'zero') {
+        renderBetScreen(false); // Preserve pending question — no free reroll!
+      }
+    }
+
+    function renamePlayer(idx, e) {
+      e.stopPropagation();
+      const cur = gameState.players[idx].name;
+      const next = prompt(`Enter name for Player ${idx + 1} (输入玩家昵称):`, cur);
+      if (next && next.trim()) {
+        gameState.players[idx].name = next.trim().slice(0, 14);
+        updateStatsUI();
+        saveState();
+      }
+    }
+
+    function teacherRefill() {
+      SoundFX.refill();
+      const player = getActivePlayer();
+      player.chips += 10;
+      player.refills++;
+      spawnFloatingDelta('+10 🪙', '#fcd34d');
+      showToast(`🪙 +10 Chips added to ${gameState.is2P ? player.name : 'your stack'}!`);
+      saveState();
+      if (gameState.phase === 'zero') {
+        renderBetScreen(false);
+      } else if (gameState.phase === 'bet') {
+        updateStatsUI(true);
+        refreshBetButtonsUI();
+      } else {
+        updateStatsUI(true);
+      }
+    }
+
+    let showCN = true;
+    function toggleCN() {
+      SoundFX.tap();
+      showCN = !showCN;
+      document.body.classList.toggle('hide-cn', !showCN);
+      document.getElementById('cn-dot').classList.toggle('off', !showCN);
+    }
+
+    function toggleMute() {
+      SoundFX.muted = !SoundFX.muted;
+      document.getElementById('btn-mute').textContent = SoundFX.muted ? '🔇' : '🔊';
+      if (!SoundFX.muted) SoundFX.tap();
+    }
+
+    // Diagnostic Modal
+    function openDiagModal() {
+      SoundFX.tap();
+      const summaryEl = document.getElementById('diag-summary');
+      const activePlayers = gameState.is2P ? gameState.players : [gameState.players[0]];
+
+      summaryEl.innerHTML = activePlayers.map(p => {
+        const acc = p.attempts ? Math.round((p.correct / p.attempts) * 100) : 100;
+        const net = p.chips - 20 - p.refills * 10;
+        const netStr = net >= 0 ? `+${net}` : `${net}`;
+        return `
+          <div class="diag-kpi">
+            <div class="diag-kpi-lbl">${gameState.is2P ? p.name : 'Session'} · Net Profit</div>
+            <div class="diag-kpi-val" style="color:${net >= 0 ? '#6ee7b7' : '#fda4af'};">${netStr} 🪙</div>
+            <div style="font-size:0.72rem;color:#94a3b8;margin-top:3px;">
+              Acc: <b>${acc}%</b> (${p.correct}/${p.attempts}) · Refills: ${p.refills}
+            </div>
+          </div>
+        `;
+      }).join('') + `
+        <div class="diag-kpi">
+          <div class="diag-kpi-lbl">Questions Seen</div>
+          <div class="diag-kpi-val" style="color:#67e8f9;">${gameState.usedKeys.size}</div>
+          <div style="font-size:0.72rem;color:#94a3b8;margin-top:3px;">Mistakes logged: ${gameState.mistakes.length}</div>
+        </div>
+      `;
+
+      // Radar
+      const radarEl = document.getElementById('diag-radar');
+      const practiced = Object.entries(gameState.subtypeStats)
+        .filter(([, st]) => st.attempts > 0)
+        .sort((a, b) => (a[1].correct / a[1].attempts) - (b[1].correct / b[1].attempts));
+
+      if (practiced.length === 0) {
+        radarEl.innerHTML = `<div style="color:#64748b;font-size:0.84rem;padding:8px 0;">暂无作答数据，先玩几局就能看到薄弱点分析！</div>`;
+      } else {
+        radarEl.innerHTML = practiced.map(([subId, st]) => {
+          const pct = Math.round((st.correct / st.attempts) * 100);
+          const color = pct < 60 ? '#f43f5e' : (pct < 85 ? '#f59e0b' : '#10b981');
+          const tag = pct < 60 ? '⚠️ 需重点攻克' : (pct < 85 ? '⚡ 巩固中' : '✅ 稳健');
+          const label = SUBTYPE_MAP[subId] ? SUBTYPE_MAP[subId].label : subId;
+          return `
+            <div class="radar-item">
+              <div class="radar-top">
+                <span>${label}</span>
+                <span class="font-mono" style="color:${color};">${pct}% (${st.correct}/${st.attempts}) ${tag}</span>
+              </div>
+              <div class="radar-bar"><div class="radar-fill" style="width:${pct}%;background:${color};"></div></div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Mistakes
+      const mEl = document.getElementById('diag-mistakes');
+      if (gameState.mistakes.length === 0) {
+        mEl.innerHTML = `<div style="color:#6ee7b7;font-size:0.84rem;padding:6px 0;">🎉 目前零错题！保持全胜状态！</div>`;
+      } else {
+        mEl.innerHTML = gameState.mistakes.slice(0, 12).map(m => `
+          <div class="mistake-card">
+            <div style="display:flex;justify-content:space-between;gap:8px;color:#cbd5e1;font-weight:700;">
+              <span>${m.qHtml}</span>
+              <span style="font-size:0.7rem;color:#94a3b8;flex-shrink:0;">${m.playerName}</span>
+            </div>
+            <div class="mistake-ans">
+              <span style="color:#fda4af;">✗ 选了: ${m.chosenHtml}</span>
+              <span style="color:#6ee7b7;">✓ 正解: ${m.correctHtml}</span>
+            </div>
+            <div style="font-size:0.76rem;color:#a5f3fc;">${m.expCn}</div>
+          </div>
+        `).join('');
+      }
+
+      const revBtn = document.getElementById('btn-start-revenge');
+      const hasWeak = getWeakSubTypes().length > 0;
+      revBtn.disabled = !hasWeak;
+      revBtn.style.opacity = hasWeak ? '1' : '0.4';
+
+      document.getElementById('modal-diag').classList.remove('hidden');
+    }
+
+    function startRevengeMode() {
+      if (getWeakSubTypes().length === 0) return;
+      SoundFX.steal();
+      gameState.revengeMode = true;
+      closeModal('modal-diag');
+      updateStatsUI();
+      if (gameState.phase === 'bet') renderBetScreen(true);
+      showToast('⚔️ 错题复仇模式已开启！专攻薄弱题型！');
+    }
+
+    function exitRevengeMode() {
+      SoundFX.tap();
+      gameState.revengeMode = false;
+      updateStatsUI();
+      if (gameState.phase === 'bet') renderBetScreen(true);
+      showToast('已退出复仇模式');
+    }
+
+    function copySummaryReport() {
+      const lines = ['【Chip Bet Pro MYP7 数学对赌课堂战报】'];
+      const activePlayers = gameState.is2P ? gameState.players : [gameState.players[0]];
+      activePlayers.forEach(p => {
+        const acc = p.attempts ? Math.round((p.correct / p.attempts) * 100) : 100;
+        const net = p.chips - 20 - p.refills * 10;
+        lines.push(`• ${p.name}：正确率 ${acc}%（${p.correct}/${p.attempts}）｜当前筹码 ${p.chips}（净盈亏 ${net >= 0 ? '+' : ''}${net}）｜最高连胜 ${p.bestStreak}`);
+      });
+
+      const weak = Object.entries(gameState.subtypeStats)
+        .filter(([, st]) => st.attempts > 0 && st.correct / st.attempts < 0.8)
+        .map(([id, st]) => `${SUBTYPE_MAP[id]?.label || id} (${Math.round((st.correct / st.attempts) * 100)}%)`);
+      const strong = Object.entries(gameState.subtypeStats)
+        .filter(([, st]) => st.attempts > 0 && st.correct / st.attempts >= 0.85)
+        .map(([id, st]) => `${SUBTYPE_MAP[id]?.label || id} (${Math.round((st.correct / st.attempts) * 100)}%)`);
+
+      lines.push(`✅ 优势模块：${strong.length ? strong.join('、') : '待积累'}`);
+      lines.push(`⚠️ 需复盘模块：${weak.length ? weak.join('、') : '暂无明显薄弱点'}`);
+
+      const text = lines.join('\n');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('📋 战报已复制到剪贴板！'));
+      } else {
+        prompt('复制以下课堂战报：', text);
+      }
+    }
+
+    // Settings Modal
+    function openSettingsModal() {
+      SoundFX.tap();
+      syncSettingsButtons();
+      document.getElementById('modal-settings').classList.remove('hidden');
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+    function syncSettingsButtons() {
+      document.querySelectorAll('.fmt-btn').forEach(b => b.classList.toggle('active', b.dataset.fmt === gameState.matchFormat));
+      document.querySelectorAll('.blitz-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.blitz) === gameState.blitzSeconds));
+      document.querySelectorAll('.steal-btn').forEach(b => b.classList.toggle('active', (b.dataset.steal === '1') === gameState.stealEnabled));
+    }
+    function setMatchFormat(fmt) {
+      SoundFX.tap();
+      gameState.matchFormat = fmt;
+      syncSettingsButtons();
+      updateStatsUI();
+      saveState();
+      showToast(`🏆 赛制切换为：${fmt === 'free' ? '自由练习' : (fmt === 'rounds10' ? '10 局决胜' : '先达 50 筹码')}`);
+    }
+    function setBlitzTimer(sec) {
+      SoundFX.tap();
+      gameState.blitzSeconds = sec;
+      syncSettingsButtons();
+      updateStatsUI();
+      saveState();
+      showToast(sec ? `⚡ 速算奖励已开启（${sec}秒内答对 +1 筹码）` : '⚡ 速算计时器已关闭');
+    }
+    function setStealEnabled(val) {
+      SoundFX.tap();
+      gameState.stealEnabled = val;
+      syncSettingsButtons();
+      updateStatsUI();
+      saveState();
+    }
+    function resetSession() {
+      if (!confirm('确认重置全部筹码、连胜与错题记录吗？（会保留玩家昵称）')) return;
+      SoundFX.tap();
+      gameState.players = gameState.players.map(p => createDefaultPlayer(p.name));
+      gameState.activePlayer = 0;
+      gameState.usedKeys.clear();
+      gameState.subtypeStats = {};
+      gameState.mistakes = [];
+      gameState.revengeMode = false;
+      closeModal('modal-settings');
+      saveState();
+      renderBetScreen(true);
+      showToast('🔄 本局数据已重置！');
+    }
+
+    /* =====================================================================
+     * 11. BUILT-IN CANVAS SCRATCHPAD (PointerEvents: Mouse + Touch + Pencil)
+     * ===================================================================== */
+    const scratchCanvas = document.getElementById('scratch-canvas');
+    const sCtx = scratchCanvas.getContext('2d');
+    let drawing = false;
+    let penColor = '#22d3ee';
+
+    function resizeScratchpad() {
+      const rect = scratchCanvas.getBoundingClientRect();
+      if (rect.width === 0) return;
+      const dpr = window.devicePixelRatio || 1;
+      scratchCanvas.width = rect.width * dpr;
+      scratchCanvas.height = rect.height * dpr;
+      sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      sCtx.lineCap = 'round';
+      sCtx.lineJoin = 'round';
+    }
+
+    function toggleScratchpad() {
+      SoundFX.tap();
+      const wrap = document.getElementById('scratchpad-wrap');
+      const btn = document.getElementById('btn-scratch');
+      const isHidden = wrap.classList.toggle('hidden');
+      btn.classList.toggle('active', !isHidden);
+      if (!isHidden) {
+        requestAnimationFrame(resizeScratchpad);
+      }
+    }
+
+    function setPenColor(color, el) {
+      penColor = color;
+      document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('selected'));
+      if (el) el.classList.add('selected');
+    }
+
+    function clearScratchpad() {
+      sCtx.clearRect(0, 0, scratchCanvas.width, scratchCanvas.height);
+    }
+
+    function getCanvasPt(e) {
+      const rect = scratchCanvas.getBoundingClientRect();
+      return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+    }
+
+    scratchCanvas.addEventListener('pointerdown', (e) => {
+      drawing = true;
+      scratchCanvas.setPointerCapture(e.pointerId);
+      const pt = getCanvasPt(e);
+      sCtx.strokeStyle = penColor;
+      sCtx.lineWidth = 2.8;
+      sCtx.beginPath();
+      sCtx.moveTo(pt.x, pt.y);
+    });
+    scratchCanvas.addEventListener('pointermove', (e) => {
+      if (!drawing) return;
+      const pt = getCanvasPt(e);
+      sCtx.lineTo(pt.x, pt.y);
+      sCtx.stroke();
+    });
+    const endDraw = () => { drawing = false; };
+    scratchCanvas.addEventListener('pointerup', endDraw);
+    scratchCanvas.addEventListener('pointercancel', endDraw);
+
+    /* =====================================================================
+     * 12. KEYBOARD SHORTCUTS
+     * ===================================================================== */
+    window.addEventListener('keydown', (e) => {
+      // Ignore if any modal is open or user typing in an input
+      const anyModalOpen = ['modal-diag', 'modal-settings', 'modal-podium']
+        .some(id => !document.getElementById(id).classList.contains('hidden'));
+      if (anyModalOpen) {
+        if (e.key === 'Escape') {
+          closeModal('modal-diag');
+          closeModal('modal-settings');
+        }
+        return;
+      }
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+
+      const k = e.key.toLowerCase();
+      if (gameState.phase === 'bet') {
+        if (['1', '2', '3', '5'].includes(k)) {
+          const amt = Number(k);
+          if (getActivePlayer().chips >= amt) lockBet(amt);
+        } else if (k === 'a') {
+          handleAllInClick();
+        }
+      } else if (gameState.phase === 'play' || gameState.phase === 'steal-play') {
+        const map = { a: 0, b: 1, c: 2, d: 3, '1': 0, '2': 1, '3': 2, '4': 3 };
+        if (k in map) {
+          const btns = document.querySelectorAll('#options-grid button');
+          const b = btns[map[k]];
+          if (b && !b.disabled) b.click();
+        } else if (k === 'h') {
+          useHint();
+        } else if (k === 's') {
+          toggleScratchpad();
+        }
+      } else if (gameState.phase === 'steal-offer') {
+        if (k === 'enter' || k === 's') acceptSteal();
+        else if (k === 'escape') skipSteal();
+      } else if (gameState.phase === 'result') {
+        if (k === 'enter' || k === ' ') {
+          e.preventDefault();
+          nextRound();
+        }
+      }
+    });
+
+    /* =====================================================================
+     * 13. INIT
+     * ===================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      updateFilterPills();
+      syncSettingsButtons();
+      renderBetScreen(true);
+    });
+  </script>
+</body>
+</html>
